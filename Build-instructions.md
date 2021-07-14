@@ -6,18 +6,14 @@ This approach allows you to build the project directly onto the target board, wi
 1. Clone the project
 ```
 git clone https://github.com/TexasInstruments/edgeai-gst-plugins.git
+cd edgeai-gst-plugins
 ```
-2. Create a build directory
+2. Configure, build and install the project
 ```
-mkdir build && cd build
+meson build --prefix=/usr -Dpkg_config_path=pkgconfig
+ninja -C build install
 ```
-3. Configure and build the project
-```
-meson .. --prefix=/usr -Dpkg_config_path=../pkgconfig
-ninja
-ninja install
-```
-For different configuration refer to the following table:
+For different configurations refer to the following table:
 | Configuration Option     | Description                 |
 |--------------------------|-----------------------------|
 | --prefix \<path\>          | Set the installation path   |
@@ -32,6 +28,7 @@ For different configuration refer to the following table:
 1. Clone the project
 ```
 git clone https://github.com/TexasInstruments/edgeai-gst-plugins.git
+cd edgeai-gst-plugins
 ```
 2. Set the path to the SDK
 ```
