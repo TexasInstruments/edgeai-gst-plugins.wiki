@@ -1,4 +1,4 @@
-This project can be compiled natively on the board as well as cross-compiled from a host device. Find both sections explained below.
+This project can be built natively in the board as well as cross-compiled from a host device. Find both sections explained below.
 
 # Native compilation
 This approach allows you to build the project directly onto the target board, without the need for a host device; the steps to follow in order to compile natively are:
@@ -11,6 +11,8 @@ cd edgeai-gst-plugins
 2. Configure, build and install the project
 ```
 meson build --prefix=/usr -Dpkg_config_path=pkgconfig
+ninja -C build 
+ninja -C build test
 ninja -C build install
 ```
 For different configurations refer to the following table:
@@ -32,27 +34,29 @@ cd edgeai-gst-plugins
 ```
 2. Set the path to the SDK
 ```
-PSDKR_PATH=<path-to-sdk>
+PSDKR_PATH=/path/to/the/ti-processor-rsdk
 ```
 3. Create a build directory
 ```
 mkdir build && cd build
 ```
-4. Create an environment
+4. Customize build for your SDK
 ```
-source ../crossbuild/environment  "${PWD}"/.. "${PWD}"  "${PSDKR_PATH}"
+../crossbuild/environment $PSDKR_PATH > aarch64-none-linux-gnu.ini
 ```
-5. Build the project
+5. Configure and build the project
 ```
-meson .. --prefix=$PWD/deploy/gst-tiovx --cross-file crossbuild/aarch64.ini --cross-file ../crossbuild/crosscompile.txt
+meson .. --cross-file aarch64-none-linux-gnu.ini --cross-file ../crossbuild/crosscompile.ini
 ninja
-ninja install
+DESTDIR=$PSDKR_PATH/targetfs ninja install
 ```
-This will generate all the required libraries, they can be manually copied to the board or they can be packaged into a `deb` file for easier installation like so:
+THe `DESTDIR` variable specifies the root directory where the files will be installed; the command used above will install them in the `targetfs` for flashing; however, they can be installed somewhere else and then manually copied to the board.
+
+Alternatively the project files can be packaged into a `deb` file for easier installation like so:
 ```
 ninja debfile
 ```
 Once the `.deb` file is generated, it can be copied to the board and installed there or it can be added to the target filesystem before flashing like so:
 ```
-dpkg -x deploy/gst-tiovx.deb $PSDKR_PATH/targetfs/usr/
+dpkg -x deploy/gst-tiovx.deb $PSDKR_PATH/targetfs
 ``` 
