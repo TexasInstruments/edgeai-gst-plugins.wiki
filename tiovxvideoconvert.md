@@ -16,9 +16,9 @@ GObject
 ```
 video/x-raw:
          format: { RGB, RGBx, NV12, NV21, UYVY, YUY2, I420 }
-          width: [ 1, ? ]
-         height: [ 1, ? ]
-      framerate: [ 0/1, ?/1 ]
+          width: [ 1, 2147483647 ]
+         height: [ 1, 2147483647 ]
+      framerate: [ 0/1, 2147483647/1 ]
 ```
 **Presence** – always
 
@@ -30,9 +30,9 @@ video/x-raw:
 ```
 video/x-raw:
          format: { RGB, RGBx, NV12, I420, Y444 }
-          width: [ 1, ? ]
-         height: [ 1, ? ]
-      framerate: [ 0/1, ?/1 ]
+          width: [ 1, 2147483647 ]
+         height: [ 1, ?2147483647 ]
+      framerate: [ 0/1, 2147483647/1 ]
 ```
 **Presence** – always
 
