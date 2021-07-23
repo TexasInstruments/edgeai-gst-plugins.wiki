@@ -52,6 +52,11 @@ Target hardware in which the processing will be run.
 **Default value** : TIVX_CPU_ID_DSP1 (0)
 
 ## Pipeline examples
+
 ```
 gst-launch-1.0 videotestsrc num-buffers=20 ! "video/x-raw,format=RGB" ! tiovxvideoconvert in-pool-size=4 out-pool-size=4 ! "video/x-raw,format=NV12" ! fakesink
+```
+
+```
+gst-launch-1.0 videotestsrc num-buffers=20 ! "video/x-raw,format=RGB" ! tiovx-videoconvert in-pool-size=4 out-pool-size=4 ! "video/x-raw,format=NV12" ! tiovx-videoconvert ! "video/x-raw,format=RGB" ! fakesink
 ```
