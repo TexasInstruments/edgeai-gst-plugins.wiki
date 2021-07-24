@@ -8,36 +8,52 @@ GObject
      ╰──GstObject
          ╰──GstElement
              ╰──GstTIOVXSimo
-                 ╰──tiovxmultiscaler
+                 ╰──GstTIOVXMultiScaler
 ```
 ## Pad templates
 ### `sink`
 ```
-video/x-raw:
-         format: { NV12 }
-          width: [ 1, ? ]
-         height: [ 1, ? ]
-      framerate: [ 0/1, ?/1 ]
+video/x-raw
+            format: { (string)NV12, (string)GRAY8, (string)GRAY16 }
+            width: [ 1, 2147483647 ]
+            height: [ 1, 2147483647 ]
+            framerate: [ 0/1, 2147483647/1 ]
 ```
-**Presence** – always
+**Availability** – always
 
 **Direction** – sink
 
-**Object type** – GstPad
+**Object type** – GstTIOVXPad
+
+**Pad Properties**
+* pool-size: Size of the buffer pool
+
+**Flags** : Read / Write
+
+**Unsigned Integer. Range: 2 - 16.**
+**Default value** : 2
 
 ### `src`
 ```
-video/x-raw:
-         format: { NV12 }
-          width: [ 1, ? ]
-         height: [ 1, ? ]
-      framerate: [ 0/1, ?/1 ]
+video/x-raw
+            format: { (string)NV12, (string)GRAY8, (string)GRAY16 }
+            width: [ 1, 2147483647 ]
+            height: [ 1, 2147483647 ]
+            framerate: [ 0/1, 2147483647/1 ]
 ```
-**Presence** – request
+**Availability** – On Request
 
 **Direction** – src
 
-**Object type** – GstTIOVXMultiscalerPad
+**Object type** – GstTIOVXPad
+
+**Pad Properties**
+* pool-size: Size of the buffer pool
+
+**Flags** : Read / Write
+
+**Unsigned Integer. Range: 2 - 16.**
+**Default value** : 2
 
 ## Properties
 ### target
