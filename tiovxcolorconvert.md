@@ -1,5 +1,5 @@
-# TIOVX Video Convert
-`tiovxvideoconvert` is used to convert video frames between different video formats.
+# TIOVX Color Convert
+`tiovxcolorconvert` is used to convert video frames between different video formats.
 
 ## Hierarchy
 ```
