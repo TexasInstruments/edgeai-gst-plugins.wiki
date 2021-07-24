@@ -41,15 +41,48 @@ video/x-raw
 **Object type** – GstPad
 
 ## Properties
-### target
-```
-"target":GstTIOVXColorConvertTarget
-```
-Target hardware in which the processing will be run.
+### in-pool-size
+Number of buffers to allocate in input pool
+
+**Unsigned Integer. Range: 2 - 16**
+**Default value** : 2
+
+### name
+The name of the object
+
+**String**
+**Default value** : "tiovxcolorconvert0"
+
+### out-pool-size
+Number of buffers to allocate in output pool
 
 **Flags** : Read / Write
 
-**Default value** : TIVX_CPU_ID_DSP1 (0)
+**Unsigned Integer. Range: 2 - 16**
+**Default value** : 2
+
+### parent
+The parent of the object
+
+**Flags** : Read / Write
+
+**GstObject**
+**Default value** : N/A
+
+### qos
+Handle Quality-of-Service events
+**Flags** : Read / Write
+
+**Boolean**
+**Default value** : false
+
+### target
+TIOVX target to use by this element
+
+**Flags** : Read / Write
+
+**Boolean**
+**Default value** : DSP-1
 
 ## Pipeline examples
 
