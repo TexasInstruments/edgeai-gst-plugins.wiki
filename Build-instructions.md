@@ -50,7 +50,7 @@ meson .. --cross-file aarch64-none-linux-gnu.ini --cross-file ../crossbuild/cros
 ninja
 DESTDIR=$PSDKR_PATH/targetfs ninja install
 ```
-THe `DESTDIR` variable specifies the root directory where the files will be installed; the command used above will install them in the `targetfs` for flashing; however, they can be installed somewhere else and then manually copied to the board.
+The `DESTDIR` variable specifies the root directory where the files will be installed; the command used above will install them in the `targetfs` for flashing; however, they can be installed somewhere else and then manually copied to the board.
 
 Alternatively the project files can be packaged into a `deb` file for easier installation like so:
 ```
