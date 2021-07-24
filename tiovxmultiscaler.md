@@ -93,6 +93,12 @@ Enum "GstTIOVXColorConvertTarget
 gst-launch-1.0 videotestsrc is-live=true num-buffers=5 ! "video/x-raw,format=NV12,width=1280,height=720" ! tiovxmultiscaler name=multi multi. ! "video/x-raw,format=NV12,width=640,height=480" ! fakesink silent=false -v
 ```
 
+* 5 outputs
 ```
-gst-launch-1.0 videotestsrc is-live=true num-buffers=5 ! "video/x-raw,width=1280,height=720"  ! tiovxmultiscaler name=multi multi.src_0 ! queue ! "video/x-raw,width=640,height=480,framerate=10/1" ! identity silent=false ! filesink location=/tmp/640x480.raw   multi.src_1 ! queue ! "video/x-raw,width=320,height=240,framerate=10/1" ! identity silent=false ! filesink location=/tmp/320x240.raw
+gst-launch-1.0 videotestsrc is-live=true num-buffers=5 ! "video/x-raw,width=1920,height=1080" ! identity silent=false ! \
+tiovxmultiscaler name=multi multi.src_0 ! "video/x-raw,width=1280,height=720" ! queue ! filesink location=out0_1280x720_nv12.raw \
+multi.src_1 ! "video/x-raw,width=640,height=480" ! queue ! filesink location=out1_640x480_nv12.raw \
+multi.src_2 ! "video/x-raw,width=320,height=240" ! queue ! filesink location=out2_320x240_nv12.raw \
+multi.src_3 ! "video/x-raw,width=640,height=480" ! queue ! filesink location=out3_640x480_nv12.raw \
+multi.src_4 ! "video/x-raw,width=1280,height=720" ! queue ! filesink location=out4_1280x720_nv12.raw -v
 ```
