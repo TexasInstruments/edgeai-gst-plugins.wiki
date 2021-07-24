@@ -53,6 +53,7 @@ video/x-raw
 **Flags** : Read / Write
 
 **Unsigned Integer. Range: 2 - 16.**
+
 **Default value** : 2
 
 ## Properties
@@ -60,6 +61,7 @@ video/x-raw
 The name of the object
 
 **String**
+
 **Default value** : "tiovxmultiscaler0"
 
 ### parent
@@ -68,6 +70,7 @@ The parent of the object
 **Flags** : Read / Write
 
 **GstObject**
+
 **Default value** : N/A
 
 ### target
@@ -75,12 +78,13 @@ TIOVX target to use by this element
 
 **Flags** : Read / Write
 
-**Default value** : VPAC_MSC1 (0)
 **Enum**
+
 Enum "GstTIOVXColorConvertTarget
 > (0): VPAC_MSC1
 
 > (1): VPAC_MSC2
+**Default value** : VPAC_MSC1 (0)
 
 ## Pipeline examples
 
