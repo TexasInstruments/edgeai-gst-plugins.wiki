@@ -84,6 +84,7 @@ Enum "GstTIOVXColorConvertTarget
 > (0): VPAC_MSC1
 
 > (1): VPAC_MSC2
+
 **Default value** : VPAC_MSC1 (0)
 
 ## Pipeline examples
