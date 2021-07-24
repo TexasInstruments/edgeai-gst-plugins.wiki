@@ -56,18 +56,34 @@ video/x-raw
 **Default value** : 2
 
 ## Properties
-### target
-```
-"target": 
-```
-Target hardware in which the processing will be run.
+### name
+The name of the object
+
+**String**
+**Default value** : "tiovxmultiscaler0"
+
+### parent
+The parent of the object
 
 **Flags** : Read / Write
 
-**Default value** : 
+**GstObject**
+**Default value** : N/A
+
+### target
+TIOVX target to use by this element
+
+**Flags** : Read / Write
+
+**Default value** : VPAC_MSC1 (0)
+**Enum**
+Enum "GstTIOVXColorConvertTarget
+> (0): VPAC_MSC1
+
+> (1): VPAC_MSC2
 
 ## Pipeline examples
 
 ```
-
+gst-launch-1.0 videotestsrc is-live=true num-buffers=5 ! "video/x-raw,format=NV12,width=1280,height=720" ! tiovxmultiscaler name=multi multi. ! "video/x-raw,format=NV12,width=640,height=480" ! fakesink silent=false -v
 ```
