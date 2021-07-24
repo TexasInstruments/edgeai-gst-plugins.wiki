@@ -82,7 +82,7 @@ TIOVX target to use by this element
 **Flags** : Read / Write
 
 **Boolean**
-**Default value** : DSP-1
+**Default value** : DSP-1 (0)
 
 ## Pipeline examples
 
