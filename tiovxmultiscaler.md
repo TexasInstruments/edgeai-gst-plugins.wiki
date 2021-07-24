@@ -71,7 +71,3 @@ Target hardware in which the processing will be run.
 ```
 
 ```
-
-```
-
-```
