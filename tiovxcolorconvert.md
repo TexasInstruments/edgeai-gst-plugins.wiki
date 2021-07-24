@@ -83,6 +83,9 @@ TIOVX target to use by this element
 
 **Boolean**
 **Default value** : DSP-1 (0)
+Enum "GstTIOVXColorConvertTarget" Default: 0, "DSP-1"
+                           (0): DSP-1 - DSP instance 1, assigned to C66_0 core
+                           (1): DSP-2 - DSP instance 1, assigned to C66_1 core
 
 ## Pipeline examples
 
