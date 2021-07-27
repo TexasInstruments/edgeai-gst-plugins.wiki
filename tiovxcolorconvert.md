@@ -45,14 +45,12 @@ video/x-raw
 Number of buffers to allocate in input pool
 
 **Unsigned Integer. Range: 2 - 16**
-
 **Default value** : 2
 
 ### name
 The name of the object
 
 **String**
-
 **Default value** : "tiovxcolorconvert0"
 
 ### out-pool-size
@@ -61,7 +59,6 @@ Number of buffers to allocate in output pool
 **Flags** : Read / Write
 
 **Unsigned Integer. Range: 2 - 16**
-
 **Default value** : 2
 
 ### parent
@@ -70,7 +67,6 @@ The parent of the object
 **Flags** : Read / Write
 
 **GstObject**
-
 **Default value** : N/A
 
 ### qos
@@ -78,7 +74,6 @@ Handle Quality-of-Service events
 **Flags** : Read / Write
 
 **Boolean**
-
 **Default value** : false
 
 ### target
@@ -86,14 +81,13 @@ TIOVX target to use by this element
 
 **Flags** : Read / Write
 
-**Boolean**
-
-Enum "GstTIOVXColorConvertTarget" Default: 0, "DSP-1"
->(0): DSP-1 - DSP instance 1, assigned to C66_0 core
-
->(1): DSP-2 - DSP instance 1, assigned to C66_1 core
+**Enum**
 
 **Default value** : DSP-1 (0)
+Enum "GstTIOVXColorConvertTarget
+> (0): DSP-1 - DSP instance 1, assigned to C66_0 core
+
+> (1): DSP-2 - DSP instance 1, assigned to C66_1 core
 
 ## Pipeline examples
 
