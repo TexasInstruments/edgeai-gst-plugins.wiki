@@ -15,7 +15,7 @@ GObject
 ### `sink`
 ```
 video/x-raw
-            format: { (string)RGB, (string)RGBx, (string)NV12, (string)I420, (string)Y444 }
+            format: { (string)RGB, (string)RGBx, (string)NV12, (string)NV21, (string)UYVY, (string)YUY2, (string)I420 }
             width: [ 1, 2147483647 ]
             height: [ 1, 2147483647 ]
             framerate: [ 0/1, 2147483647/1 ]
@@ -29,7 +29,7 @@ video/x-raw
 ### `src`
 ```
 video/x-raw
-            format: { (string)RGB, (string)RGBx, (string)NV12, (string)NV21, (string)UYVY, (string)YUY2, (string)I420 }
+            format: { (string)RGB, (string)RGBx, (string)NV12, (string)I420, (string)Y444 }
              width: [ 1, 2147483647 ]
             height: [ 1, 2147483647 ]
             framerate: [ 0/1, 2147483647/1 ]
