@@ -15,8 +15,8 @@ GObject
 ```
 video/x-raw
             format: { (string)NV12, (string)GRAY8, (string)GRAY16 }
-            width: [ 1, 2147483647 ]
-            height: [ 1, 2147483647 ]
+            width: [ 1, 8192 ]
+            height: [ 1, 8192 ]
             framerate: [ 0/1, 2147483647/1 ]
 ```
 **Availability** – always
@@ -37,8 +37,8 @@ video/x-raw
 ```
 video/x-raw
             format: { (string)NV12, (string)GRAY8, (string)GRAY16 }
-            width: [ 1, 2147483647 ]
-            height: [ 1, 2147483647 ]
+            width: [ 1, 8192 ]
+            height: [ 1, 8192 ]
             framerate: [ 0/1, 2147483647/1 ]
 ```
 **Availability** – On Request
