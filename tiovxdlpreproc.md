@@ -212,3 +212,7 @@ gst-launch-1.0 filesrc location=${INPUT} ! videoparse width=640 height=480 forma
 "video/x-raw,width=640,height=480,format=NV12" ! tiovxdlpreproc data-type=uint8 channel-order=nchw tensor-format=bgr ! "application/x-tensor-tiovx" ! \
 filesink location=${OUTPUT} -e
 ```
+
+```
+gst-launch-1.0 videotestsrc num-buffers=1 is-live=true ! "video/x-raw,format=NV12,width=1280,height=720,framerate=(fraction)30/1" ! tiovxdlpreproc data-type=uint8 channel-order=nchw tensor-format=bgr ! "application/x-tensor-tiovx" ! filesink location=dl-pre-proc-output_1280x720_u8bit_nchw.bgr -e
+```
