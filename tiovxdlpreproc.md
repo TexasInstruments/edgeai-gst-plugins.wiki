@@ -206,7 +206,7 @@ Tensor format at the output
 INPUT=input.yuv
 OUTPUT=output.bgr
 
-gst-launch-1.0 filesrc location=${INPUT} ! videoparse width=640 height=480 format=nv12 ! \
+gst-launch-1.0 -e filesrc location=${INPUT} ! videoparse width=640 height=480 format=nv12 ! \
 "video/x-raw,width=640,height=480,format=NV12" ! tiovxdlpreproc data-type=uint8 channel-order=nchw tensor-format=bgr ! "application/x-tensor-tiovx" ! \
 filesink location=${OUTPUT}
 ```
