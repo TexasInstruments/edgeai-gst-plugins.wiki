@@ -75,6 +75,8 @@ Data Type of tensor at the output
 
 > (7): uint32           - VX_TYPE_UINT32
 
+> (10): float32          - VX_TYPE_FLOAT32
+
 ### in-pool-size
 Number of buffers to allocate in input pool
 
