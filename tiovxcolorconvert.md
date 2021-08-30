@@ -92,9 +92,9 @@ Enum "GstTIOVXColorConvertTarget
 ## Pipeline examples
 
 ```
-gst-launch-1.0 videotestsrc num-buffers=20 ! "video/x-raw,format=RGB" ! tiovxcolorconvert in-pool-size=4 out-pool-size=4 ! "video/x-raw,format=NV12" ! fakesink -e
+gst-launch-1.0 videotestsrc num-buffers=20 is-live=true ! "video/x-raw,format=RGB" ! tiovxcolorconvert in-pool-size=4 out-pool-size=4 ! "video/x-raw,format=NV12" ! fakesink -e
 ```
 
 ```
-gst-launch-1.0 videotestsrc num-buffers=20 ! "video/x-raw,format=RGB" ! tiovxcolorconvert in-pool-size=4 out-pool-size=4 ! "video/x-raw,format=NV12" ! tiovxcolorconvert ! "video/x-raw,format=RGB" ! fakesink -e
+gst-launch-1.0 videotestsrc num-buffers=20 is-live=true ! "video/x-raw,format=RGB" ! tiovxcolorconvert in-pool-size=4 out-pool-size=4 ! "video/x-raw,format=NV12" ! tiovxcolorconvert ! "video/x-raw,format=RGB" ! fakesink -e
 ```
