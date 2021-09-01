@@ -15,6 +15,7 @@ This class inherits from `GstBaseTransform`, and it serves as a base class for a
 * guint in_param_index;
 * guint out_param_index;
 * guint num_channels;
+* GstBufferPool *sink_buffer_pool;
 
 ### Methods
 
