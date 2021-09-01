@@ -8,5 +8,5 @@ The base classes implemented are:
 * ## [GstTIOVXSimo](https://github.com/TexasInstruments/edgeai-gst-plugins/wiki/GstTIOVXSimo)
   * ### [tiovxmultiscaler](https://github.com/TexasInstruments/edgeai-gst-plugins/wiki/tiovxmultiscaler)
 * ## [GstTIOVXMiso](https://github.com/TexasInstruments/edgeai-gst-plugins/wiki/GstTIOVXMiso)
-  * ### tiovxmosaic
-  * ### tiovxdlcolorblend
+  * ### [tiovxmosaic](https://github.com/TexasInstruments/edgeai-gst-plugins/wiki/tiovxmosaic)
+  * ### [tiovxdlcolorblend](https://github.com/TexasInstruments/edgeai-gst-plugins/wiki/tiovxdlcolorblend)
