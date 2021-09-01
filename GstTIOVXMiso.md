@@ -1,5 +1,5 @@
 ## `GstTIOVXMiso`
-This class inherits from `GstElement`, and it serves as a base class for all the elements that have a **Multiple input, Single output** structure (1 to many).
+This class inherits from `GstElement`, and it serves as a base class for all the elements that have a **Multiple input, Single output** structure (many to 1).
 
 ### Members
 * GstTIOVXContext *tiovx_context;
@@ -52,4 +52,5 @@ This class inherits from `GstElement`, and it serves as a base class for all the
 ### Diagram
 
 ### Elements
-* [`tiovxdlmultiscaler`](https://github.com/TexasInstruments/edgeai-gst-plugins/wiki/tiovxmultiscaler)
+* [`tiovxmosaic`]()
+* [`tiovxdlcolorblend`]()
