@@ -2,11 +2,15 @@
 This class inherits from `GstElement`, and it serves as a base class for all the elements that have a **Single input, Multiple output** structure (1 to many).
 
 ### Members
-* GstTIOVXContext *tiovx_context;
 * vx_context context;
 * vx_graph graph;
 * vx_node node;
-* gboolean is_eos;
+* vx_reference input_refs;
+* vx_reference *output_refs;
+* guint in_batch_size;
+* GstTIOVXPad *sinkpad;
+* GList *srcpads;
+* GstTIOVXContext *tiovx_context;
 
 ### Methods
 
