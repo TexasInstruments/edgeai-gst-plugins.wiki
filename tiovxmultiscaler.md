@@ -33,7 +33,7 @@ video/x-raw
 **Unsigned Integer. Range: 2 - 16.**
 **Default value** : 2
 
-### `src`
+### `src_%u`
 ```
 video/x-raw
             format: { (string)NV12, (string)GRAY8, (string)GRAY16 }
