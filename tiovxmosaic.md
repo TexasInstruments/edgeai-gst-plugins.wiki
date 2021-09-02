@@ -144,6 +144,7 @@ Decides which start time is output
 **Enum**
 
 **Default value** : 0 ("zero")
+
 Enum "GstAggregatorStartTimeSelection
 > (0): zero             - Start at 0 running time (default)
 
@@ -158,6 +159,7 @@ TIOVX target to use by this element
 **Enum**
 
 **Default value** : 2, ("VPAC_MSC1_AND_MSC2")
+
 Enum "GstTIOVXMosaicTarget
 > (0): VPAC_MSC1        - VPAC MSC1
 
