@@ -102,6 +102,68 @@ Set to 0 to default to the input width
 **Default value** : 0
 
 ## Properties
+### latency
+Additional latency in live mode to allow upstream to take longer to produce buffers for the current position (in nanoseconds)
+
+**Flags** : Read / Write
+**Unsigned Integer64. Range: 2 - 18446744073709551615**
+**Default value** : 0
+
+### min-upstream-latency
+When sources with a higher latency are expected to be plugged in dynamically after the aggregator has started playing, this allows overriding the minimum latency reported by the initial source(s). This is only taken into account when larger than the actually reported minimum latency. (nanoseconds).
+
+**Flags** : Read / Write
+**Unsigned Integer64. Range: 2 - 18446744073709551615**
+**Default value** : 0
+
+### name
+The name of the object
+
+**Flags** : Read / Write
+**String**
+**Default value** : "tiovxmosaic0"
+
+### parent
+The parent of the object
+
+**Flags** : Read / Write
+**GstObject**
+**Default value** : N/A
+
+### start-time
+Start time to use if start-time-selection=set
+
+**Flags** : Read / Write
+**Unsigned Integer64. Range: 2 - 18446744073709551615**
+**Default value** : 18446744073709551615
+
+### start-time-selection
+Decides which start time is output
+
+**Flags** : Read / Write
+**Enum**
+
+**Default value** : 0 ("zero")
+Enum "GstAggregatorStartTimeSelection
+> (0): zero             - Start at 0 running time (default)
+
+> (1): first            - Start at first observed input running time
+
+> (2): set              - Set start time with start-time property
+
+### target
+TIOVX target to use by this element
+
+**Flags** : Read / Write / Controllable
+**Enum**
+
+**Default value** : 2, ("VPAC_MSC1_AND_MSC2")
+Enum "GstTIOVXMosaicTarget
+> (0): VPAC_MSC1        - VPAC MSC1
+
+> (1): VPAC_MSC2        - VPAC MSC2
+
+> (2): VPAC_MSC1_AND_MSC2 - VPAC MSC1 and VPAC MSC2
 
 ## Pipeline examples
 
