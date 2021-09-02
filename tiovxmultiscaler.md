@@ -1,5 +1,5 @@
 # TIOVX Multi Scaler
-`tiovxvmultiscaler` is used to convert video frames between different video resolutions.
+`tiovxvmultiscaler` is used to convert video frames between different video resolutions (downscaling only).
 
 ## Hierarchy
 ```
