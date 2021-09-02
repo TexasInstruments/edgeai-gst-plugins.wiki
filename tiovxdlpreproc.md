@@ -104,7 +104,7 @@ Number of buffers to allocate in input pool
 
 **Default** : 0
 
-### mean-0
+### mean-2
  Mean pixel to be subtracted for the third plane
 
 **flags**: readable, writable
