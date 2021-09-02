@@ -106,7 +106,8 @@ Set to 0 to default to the input width
 ## Pipeline examples
 
 ```
-
+gst-launch-1.0 videotestsrc is-live=true num-buffers=5 ! "video/x-raw,format=NV12,width=1920,height=1080" ! \
+tiovxmosaic ! filesink location=mosaic_out_nv12_1_input.yuv -e -v
 ```
 
 ```
