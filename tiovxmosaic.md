@@ -175,5 +175,17 @@ tiovxmosaic ! filesink location=mosaic_out_nv12_1_input.yuv -e -v
 ```
 
 ```
-
+GST_DEBUG=2,GST_TRACER:7 GST_TRACERS=leaks G_DEBUG=fatal-warnings gst-launch-1.0 \
+videotestsrc num-buffers=5 ! "video/x-raw,format=NV12, width=640, height=480" ! queue ! mosaic.sink_0 \
+videotestsrc num-buffers=5 ! "video/x-raw,format=NV12, width=640, height=480" ! queue ! mosaic.sink_1 \
+videotestsrc num-buffers=5 ! "video/x-raw,format=NV12, width=640, height=480" ! queue ! mosaic.sink_2 \
+videotestsrc num-buffers=5 ! "video/x-raw,format=NV12, width=640, height=480" ! queue ! mosaic.sink_3 \
+tiovxmosaic name=mosaic \
+sink_0::startx=0   sink_0::starty=0   \
+sink_1::startx=640 sink_1::starty=0   \
+sink_2::startx=0 sink_2::starty=480   \
+sink_3::startx=640 sink_3::starty=480   \
+! \
+"video/x-raw,format=NV12" ! \
+filesink location=mosaic_out_nv12_4_input.yuv -e
 ```
