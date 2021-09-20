@@ -1,6 +1,17 @@
 # TIOVX Multi Scaler
 `tiovxvmultiscaler` is used to convert video frames between different video resolutions (downscaling only).
 
+## Constraints
+The element can only:
+- Perform downscale
+- Downscale by a maximum of 4x
+
+The downscale supported source caps the node can compute it's also available to the user by an INFO debug level message, i.e, it could be obtained this way:
+```
+GST_DEBUG=tiovxmultiscaler:4 gst-launch-1.0 videotestsrc ! video/x-raw,width=1280,height=720 ! \
+tiovxmultiscaler ! video/x-raw,width=320,height=240 ! fakesink -e
+```
+
 ## Hierarchy
 ```
 GObject
@@ -86,17 +97,6 @@ Enum "GstTIOVXColorConvertTarget
 > (1): VPAC_MSC2
 
 **Default value** : VPAC_MSC1 (0)
-
-## Constraints
-The element can only:
-- Perform downscale
-- Downscale by a maximum of 4x
-
-The downscale supported source caps the node can compute it's also available to the user by an INFO debug level message, i.e, it could be obtained this way:
-```
-GST_DEBUG=tiovxmultiscaler:4 gst-launch-1.0 videotestsrc ! video/x-raw,width=1280,height=720 ! \
-tiovxmultiscaler ! video/x-raw,width=320,height=240 ! fakesink -e
-```
 
 ## Pipeline examples
 
