@@ -1,10 +1,12 @@
-### Buffering with TIOVX + Appsink
-This represents an special use case, where the AppSink takes reference buffers so we need to increase it.
+This represents an special use case, where the AppSink takes reference buffers from its upstream according with it's `max-buffers` property. By default, this property it's zero, which implies infinite amount of buffers. But the buffer pool the TIOVX elements have it's fixed size. So we need to comply that the AppSink does not have more buffers requests than the available at the TIOVX output buffer pool:
+```
+appsink max-buffers < tiovx output buffer pool size
+```
 
 1. Incrementing the output buffer pool size on the TIOVX elements:
 
-- out-pool-size property to the TIOVXColorConvert element.
-- src_0::pool-size property to the TIOVXMultiScaler element.
+- `out-pool-size` property to the TIOVXColorConvert element.
+- `src_0::pool-size` property to the TIOVXMultiScaler element.
 
 2. Adding the `drop=true max-buffers=3` properties to the AppSink element.
 
