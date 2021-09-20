@@ -14,11 +14,11 @@ All together in a pipeline:
 
 ```bash
 LINK="file://path/to/my_video.mp4" 
-GST_DEBUG=3 gst-launch-1.0 uridecodebin uri=$LINK caps=video/x-h264 ! queue ! h264parse ! \ 
-v4l2h264dec capture-io-mode=5 ! video/x-raw,format=NV12 ! queue ! \ 
-tiovxmultiscaler src_0::pool-size=8 sink::pool-size=8 ! \ 
-tiovxcolorconvert in-pool-size=8 out-pool-size=8 ! video/x-raw,width=320,height=240,format=RGB ! \ 
-perf ! appsink sync=true qos=false emit-signals=true drop=true max-buffers=3 -e 
+GST_DEBUG=3 gst-launch-1.0 uridecodebin uri=$LINK caps=video/x-h264 ! queue ! h264parse ! \
+v4l2h264dec capture-io-mode=5 ! video/x-raw,format=NV12 ! queue ! \
+tiovxmultiscaler src_0::pool-size=8 sink::pool-size=8 ! \
+tiovxcolorconvert in-pool-size=8 out-pool-size=8 ! video/x-raw,width=320,height=240,format=RGB ! \
+perf ! appsink sync=true qos=false emit-signals=true drop=true max-buffers=3 -e
 ```
 
 Note: The `perf` element corresponds to the RidgeRun Gst-Perf [1] element that leads you watch the passing buffers.
