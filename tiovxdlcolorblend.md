@@ -221,8 +221,9 @@ Enum "GstTIOVXDLColorBlendTarget"
 ```
 TENSOR=<input-mask-file>
 OUTPUT=<output-file>
+
 gst-launch-1.0 tiovxdlcolorblend num-classes=8 data-type=3 name=blend \
 videotestsrc pattern=18 num-buffers=10 is-live=true ! "video/x-raw,format=NV12,width=640,height=480" ! queue  ! blend.sink \
-multifilesrc loop=true location=${TENSOR} blocksize=76800 ! "application/x-tensor-tiovx, data-type=3, num-dims=3, tensor-width=320, tensor-height=240" ! blend.tensor \
+multifilesrc num-buffers=10 loop=true location=${TENSOR} blocksize=76800 ! "application/x-tensor-tiovx, data-type=3, num-dims=3, tensor-width=320, tensor-height=240" ! blend.tensor \
 blend.src ! filesink location=${OUTPUT} -e
 ```
