@@ -68,7 +68,7 @@ The name of the object.
 
 **Flags** : Read / Write
 
-**String**. Default value : "tiovxmosaic0"
+**String**. Default value : "tiovxisp0"
 
 ### parent
 The parent of the object
@@ -96,6 +96,18 @@ TIOVX target to use by this element.
 
 **Single output**
 ```
+DCC_FILE="/opt/imaging/imx390/dcc_viss_wdr.bin"
+INPUT_FILE="/opt/edgeai-tiovx-modules/data/input/imx390_raw_image_1936x1096_16bpp_exp0.raw"
+WIDTH=1936
+HEIGHT=1096
+FORMAT_DATA_CHANNELS=2
+INPUT_FILE_BLOCK_SIZE=$((${WIDTH}*${HEIGHT}*${FORMAT_DATA_CHANNELS}))
+OUTPUT_FILE="output.yuv"
+
+gst-launch-1.0 \
+filesrc location=$INPUT_FILE blocksize=$INPUT_FILE_BLOCK_SIZE ! \
+video/x-bayer,width=$WIDTH,height=$HEIGHT,format=bggr16,framerate=30/1 ! \
+tiovxisp dcc-file=$DCC_FILE ! video/x-raw,format=NV12 ! filesink location=$OUTPUT_FILE
 ```
 
 **Multiple outputs**
