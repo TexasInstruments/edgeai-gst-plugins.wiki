@@ -100,8 +100,8 @@ DCC_FILE="/opt/imaging/imx390/dcc_viss_wdr.bin"
 INPUT_FILE="/opt/edgeai-tiovx-modules/data/input/imx390_raw_image_1936x1096_16bpp_exp0.raw"
 WIDTH=1936
 HEIGHT=1096
-FORMAT_DATA_CHANNELS=2
-INPUT_FILE_BLOCK_SIZE=$((${WIDTH}*${HEIGHT}*${FORMAT_DATA_CHANNELS}))
+BPP=2
+INPUT_FILE_BLOCK_SIZE=$((${WIDTH}*${HEIGHT}*${BPP}))
 OUTPUT_FILE="output.yuv"
 
 gst-launch-1.0 \
