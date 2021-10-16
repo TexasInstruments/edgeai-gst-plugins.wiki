@@ -92,13 +92,14 @@ TIOVX target to use by this element.
 > (0): VPAC_LDC1       - VPAC_LDC1
 
 ## Pipeline examples
-
-**Single input**
+**Single output**
 ```
 DCC_FILE="/opt/imaging/imx390/dcc_ldc_wdr.bin"
 INPUT_FILE="/opt/edgeai-tiovx-modules/data/input/imx390_fisheye_1936x1096_nv12.yuv"
 WIDTH=1936
 HEIGHT=1096
+OUTPUT_WIDTH=1980
+OUTPUT_HEIGHT=1080
 FORMAT="NV12"
 FORMAT_LOWERCASE="nv12"
 OUTPUT_FILE="output.raw"
@@ -106,28 +107,9 @@ SENSOR="SENSOR_SONY_IMX390_UB953_D3"
 IN_POOL_SIZE=4
 OUT_POOL_SIZE=4
 
-gst-launch-1.0 filesrc location=${INPUT_FILE} ! \
-videoparse format=${FORMAT_LOWERCASE} width=${WIDTH} height=${HEIGHT} ! video/x-raw,width=${WIDTH},height=${HEIGHT},format=${FORMAT} ! \
+gst-launch-1.0 -e filesrc location=${INPUT_FILE} ! \
+videoparse format=${FORMAT_LOWERCASE} width=${WIDTH} height=${HEIGHT} ! \
 tiovxldc dcc-file=${DCC_FILE} sensor-name=${SENSOR} in-pool-size=${IN_POOL_SIZE} out-pool-size=${OUT_POOL_SIZE} ! \
-filesink location=${OUTPUT_FILE}
-```
-
-**Multiple input**
-```
-DCC_FILE="/opt/imaging/imx390/dcc_ldc_wdr.bin"
-INPUT_FILE="/opt/edgeai-tiovx-modules/data/input/imx390_fisheye_1936x1096_nv12.yuv"
-WIDTH=1936
-HEIGHT=1096
-FORMAT="NV12"
-FORMAT_LOWERCASE="nv12"
-OUTPUT_FILE="output.raw"
-SENSOR="SENSOR_SONY_IMX390_UB953_D3"
-IN_POOL_SIZE=4
-OUT_POOL_SIZE=4
-
-gst-launch-1.0 -e multifilesrc num-buffers=1 \
-location=${INPUT_FILE} ! \
-video/x-raw,width=${WIDTH},height=${HEIGHT},format=${FORMAT},framerate=30/1 ! \
-tiovxldc dcc-file=${DCC_FILE} sensor-name=${SENSOR} in-pool-size=${IN_POOL_SIZE} out-pool-size=${OUT_POOL_SIZE} ! \
+video/x-raw,width=${OUTPUT_WIDTH},height=${OUTPUT_HEIGHT} ! \
 filesink location=${OUTPUT_FILE}
 ```
