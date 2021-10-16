@@ -107,5 +107,5 @@ OUTPUT_FILE="output.yuv"
 gst-launch-1.0 \
 filesrc location=$INPUT_FILE blocksize=$INPUT_FILE_BLOCK_SIZE ! \
 video/x-bayer,width=$WIDTH,height=$HEIGHT,format=bggr16,framerate=30/1 ! \
-tiovxisp dcc-file=$DCC_FILE ! video/x-raw,format=NV12 ! filesink location=$OUTPUT_FILE
+tiovxisp dcc-file=$DCC_FILE ! video/x-raw,format=NV12 ! filesink location=${OUTPUT_FILE}
 ```
