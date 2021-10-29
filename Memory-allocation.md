@@ -107,3 +107,9 @@ See below the methods overrides specification for this class:
 In order to share this buffer pool with upstream elements GstTIOVX must participate in the allocator negotiation process. The following diagram details this process. Note that the sequence applies regardless of the element topology, because the pads have been treated as independent actors.
 
 [[assets/allocator_negotiation_interaction.jpg]]
+
+### References
+
+[1] GStreamer. GStreamer Bufferpool. Retrieved October 29, 2021, from https://gstreamer.freedesktop.org/documentation/additional/design/bufferpool.html?gi-language=c.
+
+[2] Valadoc.org. GStreamer BufferPool. Retrieved October 29, 2021, from https://valadoc.org/gstreamer-1.0/Gst.BufferPool.html.
