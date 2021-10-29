@@ -101,6 +101,8 @@ See below the methods overrides specification for this class:
 * Validating caps: Verifies width, height and pixel container Bayer depth so it matches between the caps. Bayer pattern isn’t currently checked since the `tivx_raw_image` doesn’t currently support this parameter.
 * Adding the metadata: The metadata corresponds to a GstMeta structure that is assigned to each buffer that has an object type `ti_raw_image`; it has the memory and information about how the memory is organized: strides, width, height, bytes per pixel and offsets. 
 
+[[assets/bufferpool_structure1.jpg]]
+
 [[assets/bufferpool_structure.jpg]]
 
 ### Allocator Negotiation
