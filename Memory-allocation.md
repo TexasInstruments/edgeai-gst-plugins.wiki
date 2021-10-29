@@ -103,8 +103,6 @@ See below the methods overrides specification for this class:
 
 [[assets/bufferpool_structure1.jpg]]
 
-[[assets/bufferpool_structure.jpg]]
-
 ### Allocator Negotiation
 In order to share this buffer pool with upstream elements GstTIOVX must participate in the allocator negotiation process. The following diagram details this process. Note that the sequence applies regardless of the element topology, because the pads have been treated as independent actors.
 
