@@ -56,12 +56,96 @@ pool-size : Size of the buffer pool
 ```
 
 ## Properties
-### dcc-file
+### ae-disabled
+Flag to set if the auto exposure algorithm is disabled.
+
+**Flags** :  Read / Write / Changeable only in NULL or READY state 
+
+**Boolean**. Default value : FALSE
+
+### ae-num-skip-frames
+To indicate the AE algorithm how often to process frames, 0 means every frame.
+
+**Flags** :  Read / Write / Changeable only in NULL or READY state 
+
+**Unsigned Integer**. Default value : 9
+
+### analog-gain
+Analog gain.
+
+**Flags** :  Read / Write / Changeable only in NULL or READY state 
+
+**Unsigned Integer**. Default value : 1000
+
+### awb-disabled
+Flag to set if the auto white balance algorithm is disabled.
+
+**Flags** :  Read / Write / Changeable only in NULL or READY state 
+
+**Boolean**. Default value : FALSE
+
+### awb-num-skip-frames
+Flag to set if the auto white balance algorithm is disabled.
+
+**Flags** :  Read / Write / Changeable only in NULL or READY state 
+
+**Unsigned Integer**. Default value : 9
+
+### color-temperature
+Color temperature.
+
+**Flags** :  Read / Write / Changeable only in NULL or READY state 
+
+**Unsigned Integer**. Default value : 5000
+
+### dcc-2a-file
 TIOVX DCC tuning binary file for the given image sensor.
 
 **Flags** :  Read / Write / Changeable only in NULL or READY state 
 
 **String**. Default value : NULL
+
+### dcc-isp-file
+TIOVX DCC tuning binary file for the given image sensor.
+
+**Flags** :  Read / Write / Changeable only in NULL or READY state 
+
+**String**. Default value : NULL
+
+### exposure-time
+Exposure time.
+
+**Flags** :  Read / Write / Changeable only in NULL or READY state 
+
+**Unsigned Integer**. Default value : 33333
+
+### format-msb
+Flag indicating which is the most significant bit that still has data.
+
+**Flags** :  Read / Write / Changeable only in NULL or READY state 
+
+**Unsigned Integer**. Default value : 7
+
+### lines-interleaved
+Flag to indicate if lines are interleaved.
+
+**Flags** :  Read / Write / Changeable only in NULL or READY state 
+
+**Boolean**. Default value : FALSE
+
+### meta-height-after
+Number of lines at the end of the frame that have metadata.
+
+**Flags** :  Read / Write / Changeable only in NULL or READY state 
+
+**Integer**. Default value : 0
+
+### meta-height-before
+Number of lines at the beggining of the frame that have metadata.
+
+**Flags** :  Read / Write / Changeable only in NULL or READY state 
+
+**Integer**. Default value : 0
 
 ### name
 The name of the object.
@@ -70,12 +154,26 @@ The name of the object.
 
 **String**. Default value : "tiovxisp0"
 
+### num-exposures
+Number of exposures for the incoming raw image.
+
+**Flags** :  Read / Write / Changeable only in NULL or READY state 
+
+**Integer**. Default value : 1
+
 ### parent
 The parent of the object
 
 **Flags** : Read / Write
 
 **GstObject**. Default value : N/A
+
+### sensor-dcc-id
+Numerical ID that identifies the image sensor to capture images from.
+
+**Flags** :  Read / Write / Changeable only in NULL or READY state 
+
+**Unsigned Integer**. Default value : 219
 
 ### sensor-id
 TIOVX camera sensor string ID.
