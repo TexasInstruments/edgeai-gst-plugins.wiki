@@ -193,8 +193,10 @@ TIOVX target to use by this element.
 ## Pipeline examples
 
 **Single output**
-```
+```bash
 DCC_FILE="/opt/imaging/imx390/dcc_viss_wdr.bin"
+DCC_2A_FILE="/opt/imaging/imx390/dcc_2a.bin"
+SENSOR_ID="SENSOR_SONY_IMX390_UB953_D3"
 INPUT_FILE="/opt/edgeai-tiovx-modules/data/input/imx390_raw_image_1936x1096_16bpp_exp0.raw"
 WIDTH=1936
 HEIGHT=1096
@@ -205,5 +207,5 @@ OUTPUT_FILE="output.yuv"
 gst-launch-1.0 \
 filesrc location=$INPUT_FILE blocksize=$INPUT_FILE_BLOCK_SIZE ! \
 video/x-bayer,width=$WIDTH,height=$HEIGHT,format=bggr16,framerate=30/1 ! \
-tiovxisp dcc-file=$DCC_FILE ! video/x-raw,format=NV12 ! filesink location=${OUTPUT_FILE}
+tiovxisp dcc-file=$DCC_FILE dcc-2a-file=$DCC_2A_FILE format-msb=11 sensor-id=$SENSOR_ID ! video/x-raw,format=NV12 ! filesink location=${OUTPUT_FILE}
 ```
