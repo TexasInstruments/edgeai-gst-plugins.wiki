@@ -203,9 +203,10 @@ INPUT_FILE_BLOCK_SIZE=$((${WIDTH}*${HEIGHT}*${FORMATS_BPP}))
 DCC_ISP_FILE="/opt/imaging/imx390/dcc_viss.bin"
 DCC_2A_FILE="/opt/imaging/imx390/dcc_2a.bin"
 OUTPUT_FILE="/tmp/output_image.nv12"
+SENSOR_NAME="SENSOR_SONY_IMX390_UB953_D3"
 
-gst-launch-1.0 \
-filesrc location=$INPUT_FILE blocksize=$INPUT_FILE_BLOCK_SIZE ! \
+GST_DEBUG=tiovxsimo:4,tiovxisp:4 gst-launch-1.0 filesrc location=$INPUT_FILE blocksize=$INPUT_FILE_BLOCK_SIZE ! \
 video/x-bayer,width=$WIDTH,height=$HEIGHT,format=$FORMAT,framerate=30/1 ! \
-tiovxisp sensor-id=$SENSOR_ID dcc-isp-file=$DCC_ISP_FILE dcc-2a-file=$DCC_2A_FILE format-msb=11 sensor-dcc-id=390 ! video/x-raw,format=NV12 ! filesink location=$OUTPUT_FILE
+tiovxisp sensor-name=$SENSOR_NAME dcc-isp-file=$DCC_ISP_FILE dcc-2a-file=$DCC_2A_FILE format-msb=11 ! video/x-raw,format=NV12 ! \
+filesink location=$OUTPUT_FILE
 ```
