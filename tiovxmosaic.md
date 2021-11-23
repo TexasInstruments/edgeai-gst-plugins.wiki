@@ -231,9 +231,12 @@ videoconvert ! pngenc ! multifilesink location=/tmp/image_%05d.png
 **Using background image from property**
 ```
 # Create a background image
-gst-launch-1.0  videotestsrc pattern=ball num-buffers=1 is-live=true ! videoscale ! video/x-raw,width=1000,height=1000,format=NV12 ! filesink location=$PWD/background_image_1000x100.raw
+gst-launch-1.0  videotestsrc pattern=ball num-buffers=1 is-live=true ! videoscale ! \
+video/x-raw,width=1000,height=1000,format=NV12 ! filesink location=$PWD/background_image_1000x100.raw
 
-GST_DEBUG=tiovxmosaic:4,miso:4 gst-launch-1.0 videotestsrc num-buffers=1 ! video/x-raw,widht=320,height=240 ! \
-tiovxmosaic background=$PWD/background_image_1000x100.raw ! video/x-raw,width=1000,height=1000,format=NV12 ! \
+GST_DEBUG=tiovxmosaic:4,miso:4 gst-launch-1.0 videotestsrc num-buffers=1 ! \
+video/x-raw,widht=320,height=240 ! \
+tiovxmosaic background=$PWD/background_image_1000x100.raw ! \
+video/x-raw,width=1000,height=1000,format=NV12 ! \
 videoconvert ! videoscale ! pngenc ! filesink location=mosaic_1000x1000.png -e 
 ```
