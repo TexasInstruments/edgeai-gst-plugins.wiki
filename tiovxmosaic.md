@@ -213,7 +213,7 @@ sink_3::startx=640 sink_3::starty=480   \
 filesink location=mosaic_out_nv12_4_input.yuv -e
 ```
 
-**Using an static image for background**
+**Using an static image for background and passing as a background pad**
 ```
 GST_DEBUG=2,GST_TRACER:7 GST_TRACERS=leaks G_DEBUG=fatal-warnings gst-launch-1.0 \
 videotestsrc num-buffers=20 ! "video/x-raw,format=NV12, width=640, height=480" ! queue ! mosaic.sink_0 \
@@ -228,7 +228,7 @@ videoconvert ! pngenc ! multifilesink location=/tmp/image_%05d.png
 
 ```
 
-**Using background image from property**
+**Using an static image for background and passing it as background property**
 ```
 # Create a background image
 gst-launch-1.0  videotestsrc pattern=ball num-buffers=1 is-live=true ! videoscale ! \
