@@ -194,19 +194,25 @@ TIOVX target to use by this element.
 
 **Single output**
 ```bash
-INPUT_FILE="/opt/edgeai-tiovx-modules/data/input/imx390_raw_image_1936x1096_16bpp_exp0.raw"
-WIDTH=1936
-HEIGHT=1096
-FORMAT="bggr16"
-FORMATS_BPP=2
-INPUT_FILE_BLOCK_SIZE=$((${WIDTH}*${HEIGHT}*${FORMATS_BPP}))
-DCC_ISP_FILE="/opt/imaging/imx390/dcc_viss.bin"
-DCC_2A_FILE="/opt/imaging/imx390/dcc_2a.bin"
-OUTPUT_FILE="/tmp/output_image.nv12"
-SENSOR_NAME="SENSOR_SONY_IMX390_UB953_D3"
+INPUT_FILE="/opt/imaging/imx219/raw8_1920x1080_1.raw"
+WIDTH=1920
+HEIGHT=1080
+FORMAT="rggb"
+FORMAT_BPP=1
+FORMAT_MSB=7
+INPUT_FILE_BLOCK_SIZE=$((${WIDTH}*${HEIGHT}*${FORMAT_BPP}))
+DCC_ISP_FILE="/opt/imaging/imx219/dcc_viss.bin"
+DCC_2A_FILE="/opt/imaging/imx219/dcc_2a.bin"
+OUTPUT_FILE="/tmp/output_image.yuv"
 
 GST_DEBUG=tiovxsimo:4,tiovxisp:4 gst-launch-1.0 filesrc location=$INPUT_FILE blocksize=$INPUT_FILE_BLOCK_SIZE ! \
 video/x-bayer,width=$WIDTH,height=$HEIGHT,format=$FORMAT,framerate=30/1 ! \
-tiovxisp sensor-name=$SENSOR_NAME dcc-isp-file=$DCC_ISP_FILE dcc-2a-file=$DCC_2A_FILE format-msb=11 ! video/x-raw,format=NV12 ! \
-filesink location=$OUTPUT_FILE
+tiovxisp dcc-isp-file=$DCC_ISP_FILE dcc-2a-file=$DCC_2A_FILE format-msb=$FORMAT_MSB ! video/x-raw,format=NV12 ! \
+filesink location=$OUTPUT_FILE -e
+
+# Resultant image could be opened with Vooya:
+WIDTH=1920
+HEIGHT=1080
+OUTPUT_FILE="output_image.yuv"
+vooya -w $WIDTH -h $HEIGHT $OUTPUT_FILE
 ```
