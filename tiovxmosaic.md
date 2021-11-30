@@ -103,7 +103,8 @@ Set to 0 to default to the input width
 
 ## Properties
 ### background
-Background image of the Mosaic to be used by this element
+Background image of the Mosaic to be used by this element. It accepts a RAW generated file you can pass through this property.
+Note: When passing the background image through pad and through property at the same time, the pad one will overlap.
 
 **Flags** : readable, writable, changeable only in NULL or READY state
 
