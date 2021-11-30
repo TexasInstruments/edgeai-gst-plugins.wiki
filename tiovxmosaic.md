@@ -192,13 +192,13 @@ Enum "GstTIOVXMosaicTarget
 
 **Single input single output**
 ```
-gst-launch-1.0 videotestsrc is-live=true num-buffers=5 ! "video/x-raw,format=NV12,width=1920,height=1080" ! \
+GST_DEBUG=tiovxmosaic:4,miso:4 gst-launch-1.0 videotestsrc is-live=true num-buffers=5 ! "video/x-raw,format=NV12,width=1920,height=1080" ! \
 tiovxmosaic ! filesink location=mosaic_out_nv12_1_input.yuv -e -v
 ```
 
 **Multiple inputs**
 ```
-GST_DEBUG=2,GST_TRACER:7 GST_TRACERS=leaks G_DEBUG=fatal-warnings gst-launch-1.0 \
+GST_DEBUG=tiovxmosaic:4,miso:4 gst-launch-1.0 \
 videotestsrc num-buffers=5 ! "video/x-raw,format=NV12, width=640, height=480" ! queue ! mosaic.sink_0 \
 videotestsrc num-buffers=5 ! "video/x-raw,format=NV12, width=640, height=480" ! queue ! mosaic.sink_1 \
 videotestsrc num-buffers=5 ! "video/x-raw,format=NV12, width=640, height=480" ! queue ! mosaic.sink_2 \
@@ -215,28 +215,37 @@ filesink location=mosaic_out_nv12_4_input.yuv -e
 
 **Using an static image for background and passing as a background pad**
 ```
-GST_DEBUG=2,GST_TRACER:7 GST_TRACERS=leaks G_DEBUG=fatal-warnings gst-launch-1.0 \
-videotestsrc num-buffers=20 ! "video/x-raw,format=NV12, width=640, height=480" ! queue ! mosaic.sink_0 \
-videotestsrc num-buffers=20 pattern=ball ! "video/x-raw,format=NV12, width=640, height=480" ! queue ! mosaic.sink_1 \
+BACKGROUND_FILE=/path/to/background_file.png
+BACKGROUND_FILE_WIDTH=1000
+BACKGROUND_FILE_HEIGHT=1000
+MOSAIC_OUTPUT_FILE=/tmp/mosaic_image_%05d.png
+
+GST_DEBUG=tiovxmosaic:4,miso:4 gst-launch-1.0 \
+videotestsrc num-buffers=1 ! video/x-raw,format=NV12,width=320,height=240 ! queue ! mosaic.sink_0 \
+videotestsrc num-buffers=1 pattern=ball ! video/x-raw,format=NV12,width=320,height=240 ! queue ! mosaic.sink_1 \
 multifilesrc location=$BACKGROUND_FILE loop=true ! pngdec ! tiovxcolorconvert ! queue ! mosaic.background \
 tiovxmosaic name=mosaic \
-sink_0::startx=650   sink_0::starty=0     \
-sink_1::startx=0     sink_1::starty=490   \
+sink_0::startx=650   sink_0::starty=320 \
+sink_1::startx=0     sink_1::starty=490 \
 ! \
-"video/x-raw,format=NV12" ! \
-videoconvert ! pngenc ! multifilesink location=/tmp/image_%05d.png
-
+video/x-raw,width=$BACKGROUND_FILE_WIDTH,height=$BACKGROUND_FILE_HEIGHT,format=NV12,framerate=30/1 ! \
+videoconvert ! pngenc ! multifilesink location=$MOSAIC_OUTPUT_FILE -e 
 ```
 
-**Using an static image for background and passing it as background property**
+**Using an raw image for background and passing it as background property**
 ```
+BACKGROUND_FILE=$PWD/background_file_1000x1000.raw
+BACKGROUND_FILE_WIDTH=1000
+BACKGROUND_FILE_HEIGHT=1000
+MOSAIC_OUTPUT_FILE=/tmp/mosaic_image_1000x1000.png
+
 # Create a background image
 gst-launch-1.0  videotestsrc pattern=ball num-buffers=1 is-live=true ! videoscale ! \
-video/x-raw,width=1000,height=1000,format=NV12 ! filesink location=$PWD/background_image_1000x100.raw
+video/x-raw,width=$BACKGROUND_FILE_WIDTH,height=$BACKGROUND_FILE_HEIGHT,format=NV12 ! filesink location=$BACKGROUND_FILE
 
 GST_DEBUG=tiovxmosaic:4,miso:4 gst-launch-1.0 videotestsrc num-buffers=1 ! \
 video/x-raw,widht=320,height=240 ! \
-tiovxmosaic background=$PWD/background_image_1000x100.raw ! \
-video/x-raw,width=1000,height=1000,format=NV12 ! \
-videoconvert ! videoscale ! pngenc ! filesink location=mosaic_1000x1000.png -e 
+tiovxmosaic background=$BACKGROUND_FILE ! \
+video/x-raw,width=$BACKGROUND_FILE_WIDTH,height=$BACKGROUND_FILE_HEIGHT,format=NV12,framerate=30/1 ! \
+videoconvert ! videoscale ! pngenc ! filesink location=$MOSAIC_OUTPUT_FILE -e 
 ```
