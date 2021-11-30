@@ -241,7 +241,8 @@ MOSAIC_OUTPUT_FILE=/tmp/mosaic_image_1000x1000.png
 
 # Create a background image
 gst-launch-1.0  videotestsrc pattern=ball num-buffers=1 is-live=true ! videoscale ! \
-video/x-raw,width=$BACKGROUND_FILE_WIDTH,height=$BACKGROUND_FILE_HEIGHT,format=NV12 ! filesink location=$BACKGROUND_FILE
+video/x-raw,width=$BACKGROUND_FILE_WIDTH,height=$BACKGROUND_FILE_HEIGHT,format=NV12 ! \
+filesink location=$BACKGROUND_FILE
 
 GST_DEBUG=tiovxmosaic:4,miso:4 gst-launch-1.0 videotestsrc num-buffers=1 ! \
 video/x-raw,widht=320,height=240 ! \
