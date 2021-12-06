@@ -1,0 +1,1 @@
+fragment_downloaded_cb({"url":"index.html#videotestsrc:timestamp-offset","fragment":"\n\ttimestamp-offset\n\nAn offset added to timestamps set on buffers (in ns)\n\n\tFlags :\t\n\t\n\t\t\n\t\t\t\tRead\n\t\t\t\n\t\t\t\t/\t\t\n\t\t\t\tWrite\n\t\t\t\n\n\n\tDefault value :\t0\n\n"});
