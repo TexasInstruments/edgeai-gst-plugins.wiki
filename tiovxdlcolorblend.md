@@ -218,12 +218,37 @@ Enum "GstTIOVXDLColorBlendTarget"
 
 ## Pipeline examples
 
-```
+### Single DLColorblend
+```bash
 TENSOR=<input-mask-file>
 OUTPUT=<output-file>
 
-GST_DEBUG=tiovxmiso:4,tiovxdlcolorblend:4 gst-launch-1.0 \
-tiovxdlcolorblend data-type=3 name=blend videotestsrc is-live=true ! "video/x-raw,format=NV12,width=640,height=480" ! blend.sink \
-filesrc location=$TENSOR blocksize=76800 ! application/x-tensor-tiovx,data-type=3,num-dims=3,tensor-width=320,tensor-height=240 ! blend.tensor blend.src ! \
+GST_DEBUG=tiovxmiso:4,tiovxdlcolorblend:4 gst-launch-1.0                                                                                                     \
+tiovxdlcolorblend data-type=3 name=blend videotestsrc is-live=true ! "video/x-raw,format=NV12,width=640,height=480" ! blend.sink                             \
+filesrc location=$TENSOR blocksize=76800 ! "application/x-tensor-tiovx,data-type=3,num-dims=3,tensor-width=320,tensor-height=240" ! blend.tensor blend.src ! \
 filesink location=$OUTPUT -e
+```
+
+### Batched processing
+```bash
+
+TENSOR_A=<input-mask-file>
+TENSOR_B=<input-mask-file>
+OUTPUT_LOCATION=<output-file>
+
+gst-launch-1.0                                                                                                                               \
+videotestsrc num-buffers=10 is-live=true pattern=0    ! "video/x-raw, width=640, height=480, format=NV12, num-channels=1" ! mux_a.           \
+videotestsrc num-buffers=10 is-live=true pattern=ball ! "video/x-raw, width=640, height=480, format=NV12, num-channels=1" ! mux_a.           \
+tiovxmux name=mux_a ! "video/x-raw(memory:batched), width=640, height=480, format=NV12, num-channels=2" ! blend.sink                         \
+multifilesrc num-buffers=10 loop=true location=$TENSOR_A blocksize=76800 !                                                                   \
+"application/x-tensor-tiovx, data-type=2, num-dims=3, tensor-width=320, tensor-height=240, num-channels=1" ! mux_b.                          \
+multifilesrc num-buffers=10 loop=true location=$TENSOR_B blocksize=76800 !                                                                   \
+"application/x-tensor-tiovx, data-type=2, num-dims=3, tensor-width=320, tensor-height=240, num-channels=1" ! mux_b.                          \
+tiovxmux name=mux_b !                                                                                                                        \
+"application/x-tensor-tiovx(memory:batched), data-type=2, num-dims=3, tensor-width=320, tensor-height=240, num-channels=2" !                 \
+blend.tensor                                                                                                                                 \
+tiovxdlcolorblend num-classes=8 data-type=2 name=blend ! "video/x-raw(memory:batched), width=640, height=480, format=NV12, num-channels=2" ! \
+tiovxdemux name=demux                                                                                                                        \
+demux. ! queue ! multifilesink location=$OUTPUT_LOCATION/image_a_%02d.nv12                                                                   \
+demux. ! queue ! multifilesink location=$OUTPUT_LOCATION/image_b_%02d.nv12
 ```
