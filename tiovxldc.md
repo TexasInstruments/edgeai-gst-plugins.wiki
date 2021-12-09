@@ -92,8 +92,10 @@ TIOVX target to use by this element.
 > (0): VPAC_LDC1       - VPAC_LDC1
 
 ## Pipeline examples
-**Single output**
-```
+
+### Single output
+
+```bash
 DCC_FILE="/opt/imaging/imx390/dcc_ldc_wdr.bin"
 INPUT_FILE="/opt/edgeai-tiovx-modules/data/input/imx390_fisheye_1936x1096_nv12.yuv"
 WIDTH=1936
@@ -107,9 +109,22 @@ SENSOR="SENSOR_SONY_IMX390_UB953_D3"
 IN_POOL_SIZE=4
 OUT_POOL_SIZE=4
 
-gst-launch-1.0 -e filesrc location=${INPUT_FILE} ! \
-videoparse format=${FORMAT_LOWERCASE} width=${WIDTH} height=${HEIGHT} ! \
+gst-launch-1.0 -e filesrc location=${INPUT_FILE} !                                                                \
+videoparse format=${FORMAT_LOWERCASE} width=${WIDTH} height=${HEIGHT} !                                           \
 tiovxldc dcc-file=${DCC_FILE} sensor-name=${SENSOR} in-pool-size=${IN_POOL_SIZE} out-pool-size=${OUT_POOL_SIZE} ! \
-video/x-raw,width=${OUTPUT_WIDTH},height=${OUTPUT_HEIGHT} ! \
+video/x-raw,width=${OUTPUT_WIDTH},height=${OUTPUT_HEIGHT} !                                                       \
 filesink location=${OUTPUT_FILE}
+```
+
+### Batched processing
+
+```bash
+gst-launch-1.0                                                                                  \
+videotestsrc is-live=true num-buffers=10 pattern=0    ! mux.                                    \
+videotestsrc is-live=true num-buffers=10 pattern=ball ! mux.                                    \
+tiovxmux name=mux ! "video/x-raw(memory:batched), width=1920, height=1080, format=NV12" !       \
+tiovxldc dcc-file=/opt/imaging/imx390/dcc_ldc_wdr.bin sensor-name=SENSOR_SONY_IMX390_UB953_D3 ! \
+tiovxdemux name=demux                                                                           \
+demux. ! queue ! multifilesink location=/tmp/image_a_%02d.nv12                                  \
+demux. ! queue ! multifilesink location=/tmp/image_b_%02d.nv12
 ```
