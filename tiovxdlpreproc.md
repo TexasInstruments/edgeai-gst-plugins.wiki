@@ -203,16 +203,33 @@ Tensor format at the output
 > (1): bgr              - BGR plane format
 
 ## Pipeline examples
-
-```
+### Input from file
+```bash
 INPUT=input.yuv
 OUTPUT=output.bgr
 
-gst-launch-1.0 filesrc location=${INPUT} ! videoparse width=640 height=480 format=nv12 ! \
-"video/x-raw,width=640,height=480,format=NV12" ! tiovxdlpreproc data-type=uint8 channel-order=nchw tensor-format=bgr ! "application/x-tensor-tiovx" ! \
+gst-launch-1.0                                                                                                             \
+filesrc location=${INPUT} ! videoparse width=640 height=480 format=nv12 ! "video/x-raw,width=640,height=480,format=NV12" ! \
+tiovxdlpreproc data-type=uint8 channel-order=nchw tensor-format=bgr ! "application/x-tensor-tiovx" !                       \
 filesink location=${OUTPUT} -e
 ```
 
+### Input from 
+```bash
+gst-launch-1.0                                                                                                       \
+videotestsrc num-buffers=1 is-live=true ! "video/x-raw,format=NV12,width=1280,height=720,framerate=(fraction)30/1" ! \
+tiovxdlpreproc data-type=uint8 channel-order=nchw tensor-format=bgr ! "application/x-tensor-tiovx" !                 \
+filesink location=dl-pre-proc-output_1280x720_u8bit_nchw.bgr -e
 ```
-gst-launch-1.0 videotestsrc num-buffers=1 is-live=true ! "video/x-raw,format=NV12,width=1280,height=720,framerate=(fraction)30/1" ! tiovxdlpreproc data-type=uint8 channel-order=nchw tensor-format=bgr ! "application/x-tensor-tiovx" ! filesink location=dl-pre-proc-output_1280x720_u8bit_nchw.bgr -e
+
+### Batched processing
+```bash
+gst-launch-1.0                                                                                                      \
+videotestsrc is-live=true num-buffers=10 pattern=0    ! mux.                                                        \
+videotestsrc is-live=true num-buffers=10 pattern=ball ! mux.                                                        \
+tiovxmux name=mux ! "video/x-raw(memory:batched), width=640, height=480, format=NV12" !                             \
+tiovxdlpreproc data-type=int8 channel-order=nchw tensor-format=bgr ! "application/x-tensor-tiovx(memory:batched)" ! \
+tiovxdemux name=demux                                                                                               \
+demux. ! queue ! multifilesink location=/tmp/image_a_%02d.bgr                                                       \
+demux. ! queue ! multifilesink location=/tmp/image_b_%02d.bgr
 ```
