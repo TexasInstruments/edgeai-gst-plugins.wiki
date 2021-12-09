@@ -91,10 +91,31 @@ Enum "GstTIOVXColorConvertTarget
 
 ## Pipeline examples
 
-```
-gst-launch-1.0 videotestsrc num-buffers=20 is-live=true ! "video/x-raw,format=RGB" ! tiovxcolorconvert in-pool-size=4 out-pool-size=4 ! "video/x-raw,format=NV12" ! fakesink -e
+### Single colorconvert
+```bash
+gst-launch-1.0                                                                 \
+videotestsrc num-buffers=20 is-live=true ! "video/x-raw,format=RGB" !          \
+tiovxcolorconvert in-pool-size=4 out-pool-size=4 ! "video/x-raw,format=NV12" ! \
+fakesink -e
 ```
 
+### Two sequential colorconvert
+```bash
+gst-launch-1.0                                                                 \
+videotestsrc num-buffers=20 is-live=true ! "video/x-raw,format=RGB" !          \
+tiovxcolorconvert in-pool-size=4 out-pool-size=4 ! "video/x-raw,format=NV12" ! \
+tiovxcolorconvert ! "video/x-raw,format=RGB" !                                 \
+fakesink -e
 ```
-gst-launch-1.0 videotestsrc num-buffers=20 is-live=true ! "video/x-raw,format=RGB" ! tiovxcolorconvert in-pool-size=4 out-pool-size=4 ! "video/x-raw,format=NV12" ! tiovxcolorconvert ! "video/x-raw,format=RGB" ! fakesink -e
+
+### Batched processing
+```bash
+gst-launch-1.0                                                   \
+videotestsrc is-live=true num-buffers=20 pattern=0  ! mux.       \
+videotestsrc is-live=true num-buffers=20 pattern=1  ! mux.       \
+tiovxmux name=mux ! "video/x-raw(memory:batched), format=RGB" !  \
+tiovxcolorconvert ! "video/x-raw(memory:batched), format=NV12" ! \
+tiovxdemux name=demux                                            \
+demux. ! queue ! fakesink -e                                     \
+demux. ! queue ! fakesink -e
 ```
