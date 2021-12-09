@@ -100,17 +100,40 @@ Enum "GstTIOVXColorConvertTarget
 
 ## Pipeline examples
 
-* 1 output
-```
-gst-launch-1.0 videotestsrc is-live=true num-buffers=5 ! "video/x-raw,format=NV12,width=1280,height=720" ! tiovxmultiscaler name=multi multi. ! "video/x-raw,format=NV12,width=640,height=480" ! queue ! fakesink silent=false -v -e
+### Single output
+```bash
+gst-launch-1.0                                                                                \
+videotestsrc is-live=true num-buffers=5 ! "video/x-raw,format=NV12,width=1280,height=720" !   \
+tiovxmultiscaler name=multi                                                                   \
+multi. ! "video/x-raw,format=NV12,width=640,height=480" ! queue ! fakesink silent=false -v -e
 ```
 
-* 5 outputs
+### 5 outputs
+```bash
+gst-launch-1.0 \
+videotestsrc is-live=true num-buffers=5 ! "video/x-raw,width=1920,height=1080" !                           \
+tiovxmultiscaler name=multi                                                                                \
+multi.src_0 ! "video/x-raw,width=1280, height=720" ! queue ! filesink location=out0_1280x720_nv12.raw      \
+multi.src_1 ! "video/x-raw, width=640, height=480" ! queue ! filesink location=out1_640x480_nv12.raw       \
+multi.src_2 ! "video/x-raw,width=1920,height=1080" ! queue ! filesink location=out2_320x240_nv12.raw       \
+multi.src_3 ! "video/x-raw, width=640, height=480" ! queue ! filesink location=out3_640x480_nv12.raw       \
+multi.src_4 ! "video/x-raw,width=1280, height=720" ! queue ! filesink location=out4_1280x720_nv12.raw -v -e
 ```
-gst-launch-1.0 videotestsrc is-live=true num-buffers=5 ! "video/x-raw,width=1920,height=1080" ! identity silent=false ! \
-tiovxmultiscaler name=multi multi.src_0 ! "video/x-raw,width=1280,height=720" ! queue ! filesink location=out0_1280x720_nv12.raw \
-multi.src_1 ! "video/x-raw,width=640,height=480" ! queue ! filesink location=out1_640x480_nv12.raw \
-multi.src_2 ! "video/x-raw,width=1920,height=1080" ! queue ! filesink location=out2_320x240_nv12.raw \
-multi.src_3 ! "video/x-raw,width=640,height=480" ! queue ! filesink location=out3_640x480_nv12.raw \
-multi.src_4 ! "video/x-raw,width=1280,height=720" ! queue ! filesink location=out4_1280x720_nv12.raw -v -e
+
+### Batched processing
+```bash
+gst-launch-1.0                                                                                                  \
+videotestsrc is-live=true num-buffers=10 pattern=ball ! mux_a.                                                  \
+videotestsrc is-live=true num-buffers=10 pattern=0    ! mux_a.                                                  \
+tiovxmux name=mux_a ! "video/x-raw(memory:batched), width=640, height=480, format=NV12" ! queue ! mosaic.sink_0 \
+videotestsrc is-live=true num-buffers=10 pattern=ball ! mux_b.                                                  \
+videotestsrc is-live=true num-buffers=10 pattern=0    ! mux_b.                                                  \
+tiovxmux name=mux_b ! "video/x-raw(memory:batched), width=640, height=480, format=NV12" ! queue ! mosaic.sink_1 \
+tiovxmosaic name=mosaic                                                                                         \
+sink_0::startx=0   sink_0::starty=0                                                                             \
+sink_1::startx=640 sink_1::starty=480                                                                           \
+!                                                                                                               \
+tiovxdemux name=demux                                                                                           \
+demux. ! queue ! multifilesink location=/tmp/image_a_%02d.nv12                                                  \
+demux. ! queue ! multifilesink location=/tmp/image_b_%02d.nv12
 ```
