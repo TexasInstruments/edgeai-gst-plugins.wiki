@@ -14,11 +14,17 @@ GObject
 ## Pad templates
 ### `src`
 ```
-video/x-raw
-            format: { (string)NV12, (string)GRAY8, (string)GRAY16_LE }
-            width: [ 1, 8192 ]
-            height: [ 1, 8192 ]
-            framerate: [ 0/1, 2147483647/1 ]
+      video/x-raw
+                 format: { (string)NV12, (string)GRAY8, (string)GRAY16_LE }
+                  width: [ 1, 8192 ]
+                 height: [ 1, 8192 ]
+              framerate: [ 0/1, 2147483647/1 ]
+      video/x-raw(memory:batched)
+                 format: { (string)NV12, (string)GRAY8, (string)GRAY16_LE }
+                  width: [ 1, 8192 ]
+                 height: [ 1, 8192 ]
+              framerate: [ 0/1, 2147483647/1 ]
+           num-channels: [ 1, 16 ]
 ```
 **Availability** – always
 
@@ -26,31 +32,48 @@ video/x-raw
 
 **Object type** – GstTIOVXMisoPad
 
-**Pad Properties**
-* emit-signals: Send signals to signal data consumption
+**Pad properties:**
 
-**Flags** : Read / Write
+* **emit-signals:** Send signals to signal data consumption
 
-**Boolean.**
+&emsp;&emsp; &emsp;**flags:** readable, writable
 
-**Default value** : false
+&emsp;&emsp; &emsp; **Boolean**.
 
-* pool-size: Pool size of the internal buffer pool
+&emsp;&emsp; &emsp; **Default:** false
 
-**Flags** : Read / Write / Controllable
+* **pool-size:** Pool size of the internal buffer pool
 
-**Integer. Range: 2 - 16**
+&emsp;&emsp; &emsp;**flags:** readable, writable, controllable
 
-**Default value** : 2
+&emsp;&emsp; &emsp; **Integer**.
+
+&emsp;&emsp; &emsp; **Range:** 2 - 16
+
+&emsp;&emsp; &emsp; **Default:** 2 
+
+* **repeat-after-eos:** Flag to indicate if the pad will repeat the last buffer after an EOS is received. Only valid for sink pads
+
+&emsp;&emsp; &emsp;**flags:** readable, writable, controllable
+
+&emsp;&emsp; &emsp; **Boolean**.
+
+&emsp;&emsp; &emsp; **Default:** true
 
 ### `sink_%u`
 **Capabilities:**
 ```
-video/x-raw
-            format: { (string)NV12, (string)GRAY8, (string)GRAY16_LE }
-            width: [ 1, 8192 ]
-            height: [ 1, 8192 ]
-            framerate: [ 0/1, 2147483647/1 ]
+      video/x-raw
+                 format: { (string)NV12, (string)GRAY8, (string)GRAY16_LE }
+                  width: [ 1, 8192 ]
+                 height: [ 1, 8192 ]
+              framerate: [ 0/1, 2147483647/1 ]
+      video/x-raw(memory:batched)
+                 format: { (string)NV12, (string)GRAY8, (string)GRAY16_LE }
+                  width: [ 1, 8192 ]
+                 height: [ 1, 8192 ]
+              framerate: [ 0/1, 2147483647/1 ]
+           num-channels: [ 1, 16 ]
 ```
 **Availability** – On Request
 
@@ -59,47 +82,104 @@ video/x-raw
 **Object type** – GstTIOVXMosaicPad
 
 **Pad Properties**
-* emit-signals: Send signals to signal data consumption
 
-**Flags** : Read / Write
+* **emit-signals:** Send signals to signal data consumption
 
-**Boolean.**
+&emsp;&emsp; &emsp;**flags:** readable, writable
 
-**Default value** : false
+&emsp;&emsp; &emsp; **Boolean**.
 
-* height: Height of the image. Cannot be smaller than 1/4 of the input hieght or larger than the input height.
+&emsp;&emsp; &emsp; **Default:** false
+
+* **height:** Height of the image. Cannot be smaller than 1/4 of the input hieght or larger than the input height.
 Set to 0 to default to the input height
 
-**Flags** : Read / Write
+&emsp;&emsp; &emsp; **Flags** : Read / Write
 
-**Unsigned Integer. Range: 0 - 4294967295**
+&emsp;&emsp; &emsp; **Unsigned Integer. Range: 0 - 4294967295**
 
-**Default value** : 0
+&emsp;&emsp; &emsp; **Default value** : 0
 
-* pool-size: Pool size of the internal buffer pool
+* **pool-size:** Pool size of the internal buffer pool
 
-**Flags** : Read / Write / Controllable
+&emsp;&emsp; &emsp; **Flags** : Read / Write / Controllable
 
-**Integer. Range: 2 - 16**
+&emsp;&emsp; &emsp; **Integer. Range: 2 - 16**
 
-**Default value** : 2
+&emsp;&emsp; &emsp; **Default value** : 2
 
-* startx: Starting X coordinate of the image
+* **startx:** Starting X coordinate of the image
 
-**Flags** : Read / Write
+&emsp;&emsp; &emsp; **Flags** : Read / Write
 
-**Unsigned Integer. Range: 0 - 4294967295**
+&emsp;&emsp; &emsp; **Unsigned Integer. Range: 0 - 4294967295**
 
-**Default value** : 0
+&emsp;&emsp; &emsp; **Default value** : 0
 
-* width: Width of the image. Cannot be smaller than 1/4 of the input width or larger than the input width.
+* **starty:** Starting Y coordinate of the image
+
+&emsp;&emsp; &emsp; **Flags** : Read / Write
+
+&emsp;&emsp; &emsp; **Unsigned Integer. Range: 0 - 4294967295**
+
+&emsp;&emsp; &emsp; **Default value** : 0
+
+* **width:** Width of the image. Cannot be smaller than 1/4 of the input width or larger than the input width.
 Set to 0 to default to the input width
 
-**Flags** : Read / Write
+&emsp;&emsp; &emsp; **Flags** : Read / Write
 
-**Unsigned Integer. Range: 0 - 4294967295**
+&emsp;&emsp; &emsp; **Unsigned Integer. Range: 0 - 4294967295**
 
-**Default value** : 0
+&emsp;&emsp; &emsp; **Default value** : 0
+
+### `background`
+```
+      video/x-raw
+                 format: { (string)NV12, (string)GRAY8, (string)GRAY16_LE }
+                  width: [ 1, 8192 ]
+                 height: [ 1, 8192 ]
+              framerate: [ 0/1, 2147483647/1 ]
+      video/x-raw(memory:batched)
+                 format: { (string)NV12, (string)GRAY8, (string)GRAY16_LE }
+                  width: [ 1, 8192 ]
+                 height: [ 1, 8192 ]
+              framerate: [ 0/1, 2147483647/1 ]
+           num-channels: [ 1, 16 ]
+```
+**Availability** – On request
+
+**Direction** – sink
+
+**Object type** – GstTIOVXMisoPad
+
+**Pad properties:**
+
+* **emit-signals:** Send signals to signal data consumption
+
+&emsp;&emsp; &emsp;**flags:** readable, writable
+
+&emsp;&emsp; &emsp; **Boolean**.
+
+&emsp;&emsp; &emsp; **Default:** false
+
+* **pool-size:** Pool size of the internal buffer pool
+
+&emsp;&emsp; &emsp;**flags:** readable, writable, controllable
+
+&emsp;&emsp; &emsp; **Integer**.
+
+&emsp;&emsp; &emsp; **Range:** 2 - 16
+
+&emsp;&emsp; &emsp; **Default:** 2 
+
+* **repeat-after-eos:** Flag to indicate if the pad will repeat the last buffer after an EOS is received. Only valid for sink pads
+
+&emsp;&emsp; &emsp;**flags:** readable, writable, controllable
+
+&emsp;&emsp; &emsp; **Boolean**.
+
+&emsp;&emsp; &emsp; **Default:** true
 
 ## Properties
 ### background
