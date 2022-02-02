@@ -92,7 +92,7 @@ The name of the object
 **Flags** : Read / Write
 
 **String**
-**Default value** : "tiovxdlcolorblend0"
+**Default value** : "tiovxmux0"
 
 ### parent
 The parent of the object
