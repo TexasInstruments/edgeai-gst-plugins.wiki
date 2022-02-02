@@ -25,7 +25,7 @@ For different configurations refer to the following table:
 | -Ddoc=true               | Enable hotdoc documentation |
 | -Dprofiling=true         | Enable profiling building   |
 
-# Cross compilation
+# Cross compilation (currently not supported)
 
 1. Clone the project
 ```
