@@ -2,8 +2,8 @@
 This class inherits from `GstBaseTransform`, and it serves as a base class for all the elements that have a **Single input, Single output** structure (1 to 1).
 
 ### Members
-* GstVideoInfo in_info;
-* GstVideoInfo out_info;
+* GstCaps *in_caps;
+* GstCaps *out_caps;
 * GstTIOVXContext *tiovx_context;
 * vx_context context;
 * vx_graph graph;
@@ -48,7 +48,6 @@ This class inherits from `GstBaseTransform`, and it serves as a base class for a
 * **in-pool-size**: Number of buffers to allocate in input pool
 * **out-pool-size**: Number of buffers to allocate in output pool
 
-### Diagram
 
 ### Elements
 * [`tiovxcolorconvert`](https://github.com/TexasInstruments/edgeai-gst-plugins/wiki/tiovxcolorconvert)
