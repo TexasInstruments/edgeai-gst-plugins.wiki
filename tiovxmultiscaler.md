@@ -24,49 +24,143 @@ GObject
 ## Pad templates
 ### `sink`
 ```
-video/x-raw
-            format: { (string)NV12, (string)GRAY8, (string)GRAY16 }
-            width: [ 1, 8192 ]
-            height: [ 1, 8192 ]
-            framerate: [ 0/1, 2147483647/1 ]
+      video/x-raw
+                 format: { (string)NV12, (string)GRAY8, (string)GRAY16_LE }
+                  width: [ 1, 8192 ]
+                 height: [ 1, 8192 ]
+      video/x-raw(memory:batched)
+                 format: { (string)NV12, (string)GRAY8, (string)GRAY16_LE }
+                  width: [ 1, 8192 ]
+                 height: [ 1, 8192 ]
+           num-channels: [ 1, 16 ]
 ```
 **Availability** – always
 
 **Direction** – sink
 
-**Object type** – GstTIOVXPad
+**Object type** – GstTIOVXMultiScalerPad
 
-**Pad Properties**
-* pool-size: Size of the buffer pool
+**Pad properties:**
 
-**Flags** : Read / Write
+* **pool-size:** Size of the buffer pool
 
-**Unsigned Integer. Range: 2 - 16.**
-**Default value** : 2
+&emsp;&emsp; &emsp;**flags:** readable, writable
+
+&emsp;&emsp; &emsp; **Unsigned Integer**.
+
+&emsp;&emsp; &emsp; **Range:** 2 - 16
+
+&emsp;&emsp; &emsp; **Default:** 2 
+
+* **roi-height:** Height of the cropped region of interest
+
+&emsp;&emsp; &emsp;**flags:** readable, writable
+
+&emsp;&emsp; &emsp; **Unsigned Integer**.
+
+&emsp;&emsp; &emsp; **Range:** 0 - 4294967295 
+
+&emsp;&emsp; &emsp; **Default:** 0
+
+* **roi-startx:** Starting X coordinate of the cropped region of interest
+
+&emsp;&emsp; &emsp;**flags:** readable, writable
+
+&emsp;&emsp; &emsp; **Unsigned Integer**.
+
+&emsp;&emsp; &emsp; **Range:** 0 - 4294967295 
+
+&emsp;&emsp; &emsp; **Default:** 0
+
+* **roi-starty:** Starting Y coordinate of the cropped region of interest
+
+&emsp;&emsp; &emsp;**flags:** readable, writable
+
+&emsp;&emsp; &emsp; **Unsigned Integer**.
+
+&emsp;&emsp; &emsp; **Range:** 0 - 4294967295 
+
+&emsp;&emsp; &emsp; **Default:** 0
+
+* **roi-width:** Width of the cropped region of interest
+
+&emsp;&emsp; &emsp;**flags:** readable, writable
+
+&emsp;&emsp; &emsp; **Unsigned Integer**.
+
+&emsp;&emsp; &emsp; **Range:** 0 - 4294967295 
+
+&emsp;&emsp; &emsp; **Default:** 0
 
 ### `src_%u`
 ```
-video/x-raw
-            format: { (string)NV12, (string)GRAY8, (string)GRAY16 }
-            width: [ 1, 8192 ]
-            height: [ 1, 8192 ]
-            framerate: [ 0/1, 2147483647/1 ]
+      video/x-raw
+                 format: { (string)NV12, (string)GRAY8, (string)GRAY16_LE }
+                  width: [ 1, 8192 ]
+                 height: [ 1, 8192 ]
+      video/x-raw(memory:batched)
+                 format: { (string)NV12, (string)GRAY8, (string)GRAY16_LE }
+                  width: [ 1, 8192 ]
+                 height: [ 1, 8192 ]
+           num-channels: [ 1, 16 ]
 ```
 **Availability** – On Request
 
 **Direction** – src
 
-**Object type** – GstTIOVXPad
+**Object type** – GstTIOVXMultiScalerPad
 
-**Pad Properties**
-* pool-size: Size of the buffer pool
+**Pad properties:**
 
-**Flags** : Read / Write
+* **pool-size:** Size of the buffer pool
 
-**Unsigned Integer. Range: 2 - 16.**
+&emsp;&emsp; &emsp;**flags:** readable, writable
 
-**Default value** : 2
+&emsp;&emsp; &emsp; **Unsigned Integer**.
 
+&emsp;&emsp; &emsp; **Range:** 2 - 16
+
+&emsp;&emsp; &emsp; **Default:** 2 
+
+* **roi-height:** Height of the cropped region of interest
+
+&emsp;&emsp; &emsp;**flags:** readable, writable
+
+&emsp;&emsp; &emsp; **Unsigned Integer**.
+
+&emsp;&emsp; &emsp; **Range:** 0 - 4294967295 
+
+&emsp;&emsp; &emsp; **Default:** 0
+
+* **roi-startx:** Starting X coordinate of the cropped region of interest
+
+&emsp;&emsp; &emsp;**flags:** readable, writable
+
+&emsp;&emsp; &emsp; **Unsigned Integer**.
+
+&emsp;&emsp; &emsp; **Range:** 0 - 4294967295 
+
+&emsp;&emsp; &emsp; **Default:** 0
+
+* **roi-starty:** Starting Y coordinate of the cropped region of interest
+
+&emsp;&emsp; &emsp;**flags:** readable, writable
+
+&emsp;&emsp; &emsp; **Unsigned Integer**.
+
+&emsp;&emsp; &emsp; **Range:** 0 - 4294967295 
+
+&emsp;&emsp; &emsp; **Default:** 0
+
+* **roi-width:** Width of the cropped region of interest
+
+&emsp;&emsp; &emsp;**flags:** readable, writable
+
+&emsp;&emsp; &emsp; **Unsigned Integer**.
+
+&emsp;&emsp; &emsp; **Range:** 0 - 4294967295 
+
+&emsp;&emsp; &emsp; **Default:** 0
 ## Properties
 ### name
 The name of the object
