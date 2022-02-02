@@ -14,11 +14,17 @@ GObject
 ## Pad templates
 ### `sink`
 ```
-video/x-raw
-                 format: { (string)RGB, (string)BGR, (string)NV12, (string)NV21 }
+      video/x-raw
+                 format: { (string)RGB, (string)NV12, (string)NV21 }
                   width: [ 1, 8192 ]
                  height: [ 1, 8192 ]
               framerate: [ 0/1, 2147483647/1 ]
+      video/x-raw(memory:batched)
+                 format: { (string)RGB, (string)NV12, (string)NV21 }
+                  width: [ 1, 8192 ]
+                 height: [ 1, 8192 ]
+              framerate: [ 0/1, 2147483647/1 ]
+           num-channels: [ 1, 16 ]
 ```
 **Availability** – always
 
@@ -33,6 +39,16 @@ video/x-raw
               data-type: [ 2, 10 ]
           channel-order: { (string)NCHW, (string)NHWC }
           tensor-format: { (string)RGB, (string)BGR }
+           tensor-width: [ 1, 8192 ]
+          tensor-height: [ 1, 8192 ]
+      application/x-tensor-tiovx(memory:batched)
+               num-dims: 3
+              data-type: [ 2, 10 ]
+          channel-order: { (string)NCHW, (string)NHWC }
+          tensor-format: { (string)RGB, (string)BGR }
+           tensor-width: [ 1, 8192 ]
+          tensor-height: [ 1, 8192 ]
+           num-channels: [ 1, 16 ]
 ```
 **Availability** – always
 
@@ -214,7 +230,7 @@ tiovxdlpreproc data-type=uint8 channel-order=nchw tensor-format=bgr ! "applicati
 filesink location=${OUTPUT} -e
 ```
 
-### Input from 
+### Input from videotestsrc
 ```bash
 gst-launch-1.0                                                                                                       \
 videotestsrc num-buffers=1 is-live=true ! "video/x-raw,format=NV12,width=1280,height=720,framerate=(fraction)30/1" ! \
