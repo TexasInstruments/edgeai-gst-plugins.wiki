@@ -14,11 +14,17 @@ GObject
 ## Pad templates
 ### `sink`
 ```
-     video/x-raw
+      video/x-raw
                  format: { (string)RGB, (string)NV12 }
                   width: [ 1, 8192 ]
                  height: [ 1, 8192 ]
               framerate: [ 0/1, 2147483647/1 ]
+      video/x-raw(memory:batched)
+                 format: { (string)RGB, (string)NV12 }
+                  width: [ 1, 8192 ]
+                 height: [ 1, 8192 ]
+              framerate: [ 0/1, 2147483647/1 ]
+           num-channels: [ 1, 16 ]
 ```
 **Availability** – on request
 
@@ -45,6 +51,14 @@ GObject
 &emsp;&emsp; &emsp; **Range:** 2 - 16
 
 &emsp;&emsp; &emsp; **Default:** 2 
+
+* **repeat-after-eos:** Flag to indicate if the pad will repeat the last buffer after an EOS is received. Only valid for sink pads
+
+&emsp;&emsp; &emsp;**flags:** readable, writable, controllable
+
+&emsp;&emsp; &emsp; **Boolean**.
+
+&emsp;&emsp; &emsp; **Default:** true
 
 ### `tensor`
 ```
@@ -53,6 +67,12 @@ GObject
            tensor-width: [ 1, 8192 ]
           tensor-height: [ 1, 8192 ]
               data-type: [ 2, 10 ]
+      application/x-tensor-tiovx(memory:batched)
+               num-dims: 3
+           tensor-width: [ 1, 8192 ]
+          tensor-height: [ 1, 8192 ]
+              data-type: [ 2, 10 ]
+           num-channels: [ 1, 16 ]
 ```
 **Availability** – on request
 
@@ -80,13 +100,27 @@ GObject
 
 &emsp;&emsp; &emsp; **Default:** 2 
 
+* **repeat-after-eos:** Flag to indicate if the pad will repeat the last buffer after an EOS is received. Only valid for sink pads
+
+&emsp;&emsp; &emsp;**flags:** readable, writable, controllable
+
+&emsp;&emsp; &emsp; **Boolean**.
+
+&emsp;&emsp; &emsp; **Default:** true
+
 ### `src`
 ```
-video/x-raw
+      video/x-raw
                  format: { (string)RGB, (string)NV12 }
                   width: [ 1, 8192 ]
                  height: [ 1, 8192 ]
               framerate: [ 0/1, 2147483647/1 ]
+      video/x-raw(memory:batched)
+                 format: { (string)RGB, (string)NV12 }
+                  width: [ 1, 8192 ]
+                 height: [ 1, 8192 ]
+              framerate: [ 0/1, 2147483647/1 ]
+           num-channels: [ 1, 16 ]
 ```
 **Availability** – always
 
@@ -112,7 +146,15 @@ video/x-raw
 
 &emsp;&emsp; &emsp; **Range:** 2 - 16
 
-&emsp;&emsp; &emsp; **Default:** 2 
+&emsp;&emsp; &emsp; **Default:** 2
+ 
+* **repeat-after-eos:** Flag to indicate if the pad will repeat the last buffer after an EOS is received. Only valid for sink pads
+
+&emsp;&emsp; &emsp;**flags:** readable, writable, controllable
+
+&emsp;&emsp; &emsp; **Boolean**.
+
+&emsp;&emsp; &emsp; **Default:** true
 
 ## Properties
 
