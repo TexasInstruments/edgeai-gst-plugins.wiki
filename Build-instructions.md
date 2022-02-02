@@ -71,20 +71,21 @@ cd /opt/edge_ai_apps/docker
 cd /opt/edge_ai_apps
 ./docker_run.sh
 ```
-2. Build the GStreamer plugin
+2. Build the tiovx modules
 ```bash
-PKG_CONFIG_SYSROOT_DIR=/host PKG_CONFIG_LIBDIR=/host/usr/lib/pkgconfig/ meson build --prefix=/host/usr -Dpkg_config_path=pkgconfig
+cd /opt/edgeai-tiovx-modules/build
+cmake ..
+make -j$(nproc)
+make install
+```
+3. Build the GStreamer plugin (same as native build)
+```build
+meson build --prefix=/usr -Dpkg_config_path=pkgconfig
 ninja -C build
 ninja -C build install
 ```
-3. Configure the environment
-```bash
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/host/usr/lib/edgeai-tiovx-modules/:/host/usr/lib/aarch64-linux-gnu # This will also be needed before running the element in another terminal for example
-ldconfig
-# Since ninja will install these to the host you'll also need to call the following command before running a pipeline. "/host/usr/lib/aarch64-linux-gnu/gstreamer-1.0/" is not a standard GStreamer installation path
-export GST_PLUGIN_PATH=$GST_PLUGIN_PATH:/host/usr/lib/aarch64-linux-gnu/gstreamer-1.0/
-```
-3. Test plugin is loaded correctly
+4. Test plugin is loaded correctly
 ```bash
 gst-inspect-1.0 tiovx
 ```
+
