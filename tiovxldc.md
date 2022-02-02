@@ -13,11 +13,15 @@
 ### `src_%u`
 **Capabilities:**
 ```
-video/x-raw
-           format: { (string)GRAY8, (string)GRAY16_LE, (string)NV12, (string)UYVY }
-            width: [ 1, 8192 ]
-           height: [ 1, 8192 ]
-        framerate: [ 0/1, 2147483647/1 ]
+      video/x-raw
+                 format: { (string)GRAY8, (string)GRAY16_LE, (string)NV12, (string)UYVY }
+                  width: [ 1, 8192 ]
+                 height: [ 1, 8192 ]
+      video/x-raw(memory:batched)
+                 format: { (string)GRAY8, (string)GRAY16_LE, (string)NV12, (string)UYVY }
+                  width: [ 1, 8192 ]
+                 height: [ 1, 8192 ]
+           num-channels: [ 1, 16 ]
 ```
 **Availability** – On request
 
@@ -35,11 +39,15 @@ pool-size : Size of the buffer pool
 ### `sink`
 **Capabilities:**
 ```
-video/x-raw
-           format: { (string)GRAY8, (string)GRAY16_LE, (string)NV12, (string)UYVY }
-            width: [ 1, 8192 ]
-           height: [ 1, 8192 ]
-        framerate: [ 0/1, 2147483647/1 ]
+      video/x-raw
+                 format: { (string)GRAY8, (string)GRAY16_LE, (string)NV12, (string)UYVY }
+                  width: [ 1, 8192 ]
+                 height: [ 1, 8192 ]
+      video/x-raw(memory:batched)
+                 format: { (string)GRAY8, (string)GRAY16_LE, (string)NV12, (string)UYVY }
+                  width: [ 1, 8192 ]
+                 height: [ 1, 8192 ]
+           num-channels: [ 1, 16 ]
 ```
 **Availability** – Always
 
