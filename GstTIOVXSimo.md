@@ -5,11 +5,10 @@ This class inherits from `GstElement`, and it serves as a base class for all the
 * vx_context context;
 * vx_graph graph;
 * vx_node node;
-* vx_reference input_refs;
-* vx_reference *output_refs;
-* guint in_batch_size;
+* guint num_channels;
 * GstTIOVXPad *sinkpad;
 * GList *srcpads;
+* GList *queueable_objects;
 * GstTIOVXContext *tiovx_context;
 
 ### Methods
@@ -31,29 +30,36 @@ This class inherits from `GstElement`, and it serves as a base class for all the
 
 > Subclasses may override to release vx_image memory allocated and do module configuration prior to starting the process graph if needed.
 
-* `release_buffer`: Required.
-
-> Subclasses must override to release vx_image memory allocated.
-
 * `deinit_module`: Required.
 
 > Subclasses must override to deinit the element-specific module.
 
-* `get_size_from_caps`: Optional.
+* `get_src_caps`: Optional.
 
-> Subclasses can override this to change how the size is calculated from the caps. By default it will assume that caps are from a video stream.
+> Subclasses may override to manage custom implementation of src caps queries. Given the list of sink caps what should be the src caps? Default implementation is to fully intersect filter and sink caps.
 
-* `get_reference_from_caps`: Optional.
+* `get_sink_caps`: Optional.
 
->Subclasses can override to provide a valid vx_reference from a set of caps. The parent class will take ownership of the reference.
+> Subclasses may override to manage custom implementation of sink caps queries. Given the list of source caps what should be the sink caps? Default implementation is to fully intersect filter and source caps list.
 
 * `fixate_caps`: Optional.
 
->Subclasses may override to manage custom implementation of caps events. Default implementation is to use gst_caps_fixate() to obtain caps that will be used in the sink pads.
+> Subclasses may override to manage custom implementation of caps events. Default implementation is to use gst_caps_fixate() to obtain caps that will be used in the src pads.
 
-### Properties
+* `compare_caps`: Optional.
 
-### Diagram
+> Used in renegotiation cases. Subclasses can use this interface to implement a custom function that compares former sink caps and current sink caps.
+
+* `preprocess`: Optional.
+
+> Subclasses may implement this function to perform operations before processing.
+
+* `postprocess`: Optional.
+
+> Subclasses may implement this function to perform operations after processing.
+
 
 ### Elements
-* [`tiovxdlmultiscaler`](https://github.com/TexasInstruments/edgeai-gst-plugins/wiki/tiovxmultiscaler)
+* [`tiovxisp`](https://github.com/TexasInstruments/edgeai-gst-plugins/wiki/tiovxisp)
+* [`tiovxldc`](https://github.com/TexasInstruments/edgeai-gst-plugins/wiki/tiovxldc)
+* [`tiovxmultiscaler`](https://github.com/TexasInstruments/edgeai-gst-plugins/wiki/tiovxmultiscaler)
