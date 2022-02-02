@@ -62,3 +62,7 @@ The usage of these features also means that no non-TIOVX elements can process be
 
 * The TIOVXIsp element currently only supports non-batched mode due to limitations in its behavior.
 
+## Elements
+* [`tiovxmux`](https://github.com/TexasInstruments/edgeai-gst-plugins/wiki/tiovxmux)
+* [`tiovxdemx`](https://github.com/TexasInstruments/edgeai-gst-plugins/wiki/tiovxdemux)
+
