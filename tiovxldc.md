@@ -127,12 +127,12 @@ filesink location=${OUTPUT_FILE}
 ### Batched processing
 
 ```bash
-gst-launch-1.0                                                                                  \
-videotestsrc is-live=true num-buffers=10 pattern=0    ! mux.                                    \
-videotestsrc is-live=true num-buffers=10 pattern=ball ! mux.                                    \
-tiovxmux name=mux ! "video/x-raw(memory:batched), width=1920, height=1080, format=NV12" !       \
-tiovxldc dcc-file=/opt/imaging/imx390/dcc_ldc_wdr.bin sensor-name=SENSOR_SONY_IMX390_UB953_D3 ! \
-tiovxdemux name=demux                                                                           \
-demux. ! queue ! multifilesink location=/tmp/image_a_%02d.nv12                                  \
+gst-launch-1.0                                                                                                      \
+videotestsrc is-live=true num-buffers=10 pattern=0 ! "video/x-raw, width=1920, height=1080, format=NV12"  ! mux.    \
+videotestsrc is-live=true num-buffers=10 pattern=ball ! "video/x-raw, width=1920, height=1080, format=NV12"  ! mux. \
+tiovxmux name=mux ! "video/x-raw(memory:batched), width=1920, height=1080, format=NV12" !                           \
+tiovxldc dcc-file=/opt/imaging/imx390/dcc_ldc_wdr.bin sensor-name=SENSOR_SONY_IMX390_UB953_D3 !                     \
+tiovxdemux name=demux                                                                                               \
+demux. ! queue ! multifilesink location=/tmp/image_a_%02d.nv12                                                      \
 demux. ! queue ! multifilesink location=/tmp/image_b_%02d.nv12
 ```
