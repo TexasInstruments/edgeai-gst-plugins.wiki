@@ -119,12 +119,12 @@ fakesink -e
 
 ### Batched processing
 ```bash
-gst-launch-1.0                                                   \
-videotestsrc is-live=true num-buffers=20 pattern=0  ! mux.       \
-videotestsrc is-live=true num-buffers=20 pattern=1  ! mux.       \
-tiovxmux name=mux ! "video/x-raw(memory:batched), format=RGB" !  \
-tiovxcolorconvert ! "video/x-raw(memory:batched), format=NV12" ! \
-tiovxdemux name=demux                                            \
-demux. ! queue ! fakesink -e                                     \
+gst-launch-1.0                                                                        \
+videotestsrc is-live=true num-buffers=20 pattern=0 ! "video/x-raw, format=RGB" ! mux. \
+videotestsrc is-live=true num-buffers=20 pattern=1 ! "video/x-raw, format=RGB" ! mux. \
+tiovxmux name=mux ! "video/x-raw(memory:batched), format=RGB" !                       \
+tiovxcolorconvert ! "video/x-raw(memory:batched), format=NV12" !                      \
+tiovxdemux name=demux                                                                 \
+demux. ! queue ! fakesink -e                                                          \
 demux. ! queue ! fakesink -e
 ```
