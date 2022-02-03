@@ -241,8 +241,8 @@ filesink location=dl-pre-proc-output_1280x720_u8bit_nchw.bgr -e
 ### Batched processing
 ```bash
 gst-launch-1.0                                                                                                      \
-videotestsrc is-live=true num-buffers=10 pattern=0    ! mux.                                                        \
-videotestsrc is-live=true num-buffers=10 pattern=ball ! mux.                                                        \
+videotestsrc is-live=true num-buffers=10 pattern=0 ! "video/x-raw, width=640, height=480, format=NV12" ! mux.       \
+videotestsrc is-live=true num-buffers=10 pattern=ball ! "video/x-raw, width=640, height=480, format=NV12" ! mux.    \
 tiovxmux name=mux ! "video/x-raw(memory:batched), width=640, height=480, format=NV12" !                             \
 tiovxdlpreproc data-type=int8 channel-order=nchw tensor-format=bgr ! "application/x-tensor-tiovx(memory:batched)" ! \
 tiovxdemux name=demux                                                                                               \
