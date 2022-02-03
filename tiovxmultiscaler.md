@@ -216,18 +216,15 @@ multi.src_4 ! "video/x-raw,width=1280, height=720" ! queue ! filesink location=o
 
 ### Batched processing
 ```bash
-gst-launch-1.0                                                                                                     \
-videotestsrc is-live=true num-buffers=10 pattern=ball ! "video/x-raw, width=640, height=480, format=NV12" ! mux_a. \
-videotestsrc is-live=true num-buffers=10 pattern=0    ! "video/x-raw, width=640, height=480, format=NV12" ! mux_a. \
-tiovxmux name=mux_a ! "video/x-raw(memory:batched), width=640, height=480, format=NV12" ! queue ! mosaic.sink_0    \
-videotestsrc is-live=true num-buffers=10 pattern=ball ! "video/x-raw, width=640, height=480, format=NV12" ! mux_b. \
-videotestsrc is-live=true num-buffers=10 pattern=0    ! "video/x-raw, width=640, height=480, format=NV12" ! mux_b. \
-tiovxmux name=mux_b ! "video/x-raw(memory:batched), width=640, height=480, format=NV12" ! queue ! mosaic.sink_1    \
-tiovxmosaic name=mosaic                                                                                            \
-sink_0::startx=0   sink_0::starty=0                                                                                \
-sink_1::startx=640 sink_1::starty=480                                                                              \
-!                                                                                                                  \
-tiovxdemux name=demux                                                                                              \
-demux. ! queue ! multifilesink location=/tmp/image_a_%02d.nv12                                                     \
-demux. ! queue ! multifilesink location=/tmp/image_b_%02d.nv12
+gst-launch-1.0                                                                                                  \
+videotestsrc is-live=true num-buffers=10 pattern=ball ! video/x-raw, width=1280, height=720, format=NV12 ! mux. \
+videotestsrc is-live=true num-buffers=10 pattern=0    ! video/x-raw, width=1280, height=720, format=NV12 ! mux. \
+tiovxmux name=mux ! "video/x-raw(memory:batched), width=1280, height=720, format=NV12" !                        \
+tiovxmultiscaler name=multi                                                                                     \
+multi. ! "video/x-raw(memory:batched), width=640, height=480" ! tiovxdemux name=demux_a                         \
+demux_a. ! queue ! filesink location=/tmp/test.raw                                                              \
+demux_a. ! queue ! filesink location=/tmp/test1.raw                                                             \
+multi. ! "video/x-raw(memory:batched), width=320, height=240" ! tiovxdemux name=demux_b                         \
+demux_b. ! queue ! filesink location=/tmp/test2.raw                                                             \
+demux_b. ! queue ! filesink location=/tmp/test3.raw
 ```
