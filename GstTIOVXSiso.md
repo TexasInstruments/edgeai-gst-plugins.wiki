@@ -52,3 +52,4 @@ This class inherits from `GstBaseTransform`, and it serves as a base class for a
 ### Elements
 * [`tiovxcolorconvert`](https://github.com/TexasInstruments/edgeai-gst-plugins/wiki/tiovxcolorconvert)
 * [`tiovxdlpreproc`](https://github.com/TexasInstruments/edgeai-gst-plugins/wiki/tiovxdlpreproc)
+* [`tiovxpyramid`](https://github.com/TexasInstruments/edgeai-gst-plugins/wiki/tiovxpyramid)
