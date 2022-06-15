@@ -83,7 +83,8 @@ GObject
 
 **Pad Properties**
 
-* **channels:** Array of channels to be displayed from this pad. If none are specified these are assumed to be <0, 1, 2, ...>. Usage example: <0, 0, 2>
+* **channels:** Array of channels to be displayed from this pad. If none are specified these are assumed to be <0, 1, 2, ...>. 
+This is required when using the mosaic pad with batched inputs, in order to filter channels to use. Usage example: <0, 0, 2>
 
 &emsp;&emsp; &emsp; **flags:** readable, writable
 
@@ -99,7 +100,7 @@ GObject
 
 &emsp;&emsp; &emsp; **Default:** false
 
-* **heights:** Heights for each of the enabled channels. Cannot be smaller than 1/4 of the input height or larger than the input height. Default to the input height. Usage example: <240, 240, 120>
+* **heights:** Heights for each of the enabled channels. Cannot be smaller than 1/4 of the input height or larger than the input height. Default to the input height. This is required when using the mosaic pad with batched inputs, in order to specify the height for the corresponding channel. Usage example: <240, 240, 120>
 
 &emsp;&emsp; &emsp; **Flags** : Read / Write
 
@@ -139,7 +140,7 @@ GObject
 
 &emsp;&emsp; &emsp; **Default value** : 0
 
-* **widths:** Widths for each of the enabled channels. Cannot be smaller than 1/4 of the input width or larger than the input width. Defaults to the input width. Usage example: <320, 320, 160>
+* **widths:** Widths for each of the enabled channels. Cannot be smaller than 1/4 of the input width or larger than the input width. Defaults to the input width. This is required when using the mosaic pad with batched inputs, in order to specify the width for the corresponding channel. Usage example: <320, 320, 160>
 
 &emsp;&emsp; &emsp; **Flags** : Read / Write
 
