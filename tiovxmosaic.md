@@ -83,6 +83,14 @@ GObject
 
 **Pad Properties**
 
+* **channels:** Array of channels to be displayed from this pad. If none are specified these are assumed to be <0, 1, 2, ...>. Usage example: <0, 0, 2>
+
+&emsp;&emsp; &emsp; **flags:** readable, writable
+
+&emsp;&emsp; &emsp; **GstValueArray of GValues of type "gint"**.
+
+&emsp;&emsp; &emsp; **Default:** <0, 1, 2, ...>.
+
 * **emit-signals:** Send signals to signal data consumption
 
 &emsp;&emsp; &emsp;**flags:** readable, writable
@@ -91,14 +99,13 @@ GObject
 
 &emsp;&emsp; &emsp; **Default:** false
 
-* **height:** Height of the image. Cannot be smaller than 1/4 of the input hieght or larger than the input height.
-Set to 0 to default to the input height
+* **heights:** Heights for each of the enabled channels. Cannot be smaller than 1/4 of the input height or larger than the input height. Default to the input height. Usage example: <240, 240, 120>
 
 &emsp;&emsp; &emsp; **Flags** : Read / Write
 
-&emsp;&emsp; &emsp; **Unsigned Integer. Range: 0 - 4294967295**
+&emsp;&emsp; &emsp; **GstValueArray of GValues of type "gint"**
 
-&emsp;&emsp; &emsp; **Default value** : 0
+&emsp;&emsp; &emsp; **Default value** : Input height
 
 * **pool-size:** Pool size of the internal buffer pool
 
@@ -108,30 +115,37 @@ Set to 0 to default to the input height
 
 &emsp;&emsp; &emsp; **Default value** : 2
 
-* **startx:** Starting X coordinate of the image
+* **repeat-after-eos:** Flag to indicate if the pad will repeat the last buffer after an EOS is received. Only valid for sink pads
+
+&emsp;&emsp; &emsp;**flags:** readable, writable, controllable
+
+&emsp;&emsp; &emsp; **Boolean**.
+
+&emsp;&emsp; &emsp; **Default:** true
+
+* **startx:** Array of X start of each window for this pad. Windows affecting this pad are determined by the channels property. Usage example: <0, 320, 640>
 
 &emsp;&emsp; &emsp; **Flags** : Read / Write
 
-&emsp;&emsp; &emsp; **Unsigned Integer. Range: 0 - 4294967295**
+&emsp;&emsp; &emsp; **GstValueArray of GValues of type "gint"**
 
 &emsp;&emsp; &emsp; **Default value** : 0
 
-* **starty:** Starting Y coordinate of the image
+* **starty:** Array of Y start of each window for this pad. Windows affecting this pad are determined by the channels property. Usage example: <0, 240, 480>
 
 &emsp;&emsp; &emsp; **Flags** : Read / Write
 
-&emsp;&emsp; &emsp; **Unsigned Integer. Range: 0 - 4294967295**
+&emsp;&emsp; &emsp; **GstValueArray of GValues of type "gint"**
 
 &emsp;&emsp; &emsp; **Default value** : 0
 
-* **width:** Width of the image. Cannot be smaller than 1/4 of the input width or larger than the input width.
-Set to 0 to default to the input width
+* **widths:** Widths for each of the enabled channels. Cannot be smaller than 1/4 of the input width or larger than the input width. Defaults to the input width. Usage example: <320, 320, 160>
 
 &emsp;&emsp; &emsp; **Flags** : Read / Write
 
-&emsp;&emsp; &emsp; **Unsigned Integer. Range: 0 - 4294967295**
+&emsp;&emsp; &emsp; **GstValueArray of GValues of type "gint"**
 
-&emsp;&emsp; &emsp; **Default value** : 0
+&emsp;&emsp; &emsp; **Default value** : Input width
 
 ### `background`
 ```
