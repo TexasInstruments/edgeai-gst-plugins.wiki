@@ -284,7 +284,7 @@ Enum "GstTIOVXMosaicTarget
 > (2): VPAC_MSC1_AND_MSC2 - VPAC MSC1 and VPAC MSC2
 
 ## Pipeline examples
-### Single input single output
+### Single input
 ```bash
 gst-launch-1.0                                                                               \
 videotestsrc is-live=true num-buffers=5 ! "video/x-raw,format=NV12,width=1920,height=1080" ! \
@@ -293,74 +293,43 @@ tiovxmosaic ! filesink location=mosaic_out_nv12_1_input.yuv -e -v
 
 ### Multiple inputs
 ```bash
-gst-launch-1.0                                                                                        \
-videotestsrc num-buffers=5 ! "video/x-raw,format=NV12, width=640, height=480" ! queue ! mosaic.sink_0 \
-videotestsrc num-buffers=5 ! "video/x-raw,format=NV12, width=640, height=480" ! queue ! mosaic.sink_1 \
-videotestsrc num-buffers=5 ! "video/x-raw,format=NV12, width=640, height=480" ! queue ! mosaic.sink_2 \
-videotestsrc num-buffers=5 ! "video/x-raw,format=NV12, width=640, height=480" ! queue ! mosaic.sink_3 \
-tiovxmosaic name=mosaic                                                                               \
-sink_0::startx=0   sink_0::starty=0                                                                   \
-sink_1::startx=640 sink_1::starty=0                                                                   \
-sink_2::startx=0 sink_2::starty=480                                                                   \
-sink_3::startx=640 sink_3::starty=480                                                                 \
-!                                                                                                     \
-"video/x-raw,format=NV12" !                                                                           \
-filesink location=mosaic_out_nv12_4_input.yuv -e
+gst-launch-1.0                                                                                                      \
+videotestsrc num-buffers=10 pattern=ball ! "video/x-raw,format=NV12, width=640, height=480" ! queue ! mosaic.sink_0 \
+videotestsrc num-buffers=10 pattern=ball ! "video/x-raw,format=NV12, width=640, height=480" ! queue ! mosaic.sink_1 \
+videotestsrc num-buffers=10 pattern=ball ! "video/x-raw,format=NV12, width=640, height=480" ! queue ! mosaic.sink_2 \
+videotestsrc num-buffers=10 pattern=ball ! "video/x-raw,format=NV12, width=640, height=480" ! queue ! mosaic.sink_3 \
+tiovxmosaic name=mosaic                                                                                             \
+sink_0::startx="<0>" sink_0::starty="<0>"                                                                           \
+sink_1::startx="<640>" sink_1::starty="<480>"                                                                       \
+sink_2::startx="<0>" sink_2::starty="<480>"                                                                         \
+sink_3::startx="<640>" sink_3::starty="<0>" !                                                                       \
+filesink location=mosaic_out_nv12_4_input.yuv -e -v
 ```
 
-### Using an static image for background and passing as a background pad
+### Using a raw image for background and passing it as background property
 ```bash
-BACKGROUND_FILE=/path/to/background_file.png
-BACKGROUND_FILE_WIDTH=1000
-BACKGROUND_FILE_HEIGHT=1000
-MOSAIC_OUTPUT_FILE=/tmp/mosaic_image_%05d.png
-
-gst-launch-1.0                                                                                                 \
-videotestsrc num-buffers=1 ! video/x-raw,format=NV12,width=320,height=240 ! queue ! mosaic.sink_0              \
-videotestsrc num-buffers=1 pattern=ball ! video/x-raw,format=NV12,width=320,height=240 ! queue ! mosaic.sink_1 \
-multifilesrc location=$BACKGROUND_FILE loop=true ! pngdec ! tiovxcolorconvert ! queue ! mosaic.background      \
-tiovxmosaic name=mosaic                                                                                        \
-sink_0::startx=650   sink_0::starty=320                                                                        \
-sink_1::startx=0     sink_1::starty=490                                                                        \
-!                                                                                                              \
-video/x-raw,width=$BACKGROUND_FILE_WIDTH,height=$BACKGROUND_FILE_HEIGHT,format=NV12,framerate=30/1 !           \
-videoconvert ! pngenc ! multifilesink location=$MOSAIC_OUTPUT_FILE -e 
-```
-
-### Using an raw image for background and passing it as background property
-```bash
-BACKGROUND_FILE=$PWD/background_file_1000x1000.raw
-BACKGROUND_FILE_WIDTH=1000
-BACKGROUND_FILE_HEIGHT=1000
-MOSAIC_OUTPUT_FILE=/tmp/mosaic_image_1000x1000.png
+BACKGROUND_FILE=background.raw
 
 # Create a background image
-gst-launch-1.0  videotestsrc pattern=ball num-buffers=1 is-live=true ! videoscale !   \
-video/x-raw,width=$BACKGROUND_FILE_WIDTH,height=$BACKGROUND_FILE_HEIGHT,format=NV12 ! \
-filesink location=$BACKGROUND_FILE
+gst-launch-1.0  videotestsrc num-buffers=1 is-live=true ! video/x-raw,width=640,height=480,format=NV12 ! filesink location=${BACKGROUND_FILE}
 
-GST_DEBUG=tiovxmosaic:4,miso:4 gst-launch-1.0 videotestsrc num-buffers=1 !                           \
-video/x-raw,widht=320,height=240 !                                                                   \
-tiovxmosaic background=$BACKGROUND_FILE !                                                            \
-video/x-raw,width=$BACKGROUND_FILE_WIDTH,height=$BACKGROUND_FILE_HEIGHT,format=NV12,framerate=30/1 ! \
-videoconvert ! videoscale ! pngenc ! filesink location=$MOSAIC_OUTPUT_FILE -e 
+gst-launch-1.0 videotestsrc num-buffers=10 pattern=ball ! video/x-raw,width=320,height=240 ! \
+tiovxmosaic name=mosaic background=${BACKGROUND_FILE} !                                                    \
+video/x-raw,width=640,height=480,format=NV12 !                                                           \
+filesink location=mosaic_out_nv12_background.yuv -e -v
 ```
 
 ### Batched processing
-
 ```bash
-gst-launch-1.0                                                                                                     \
-videotestsrc is-live=true num-buffers=10 pattern=ball ! "video/x-raw, width=640, height=480, format=NV12" ! mux_a. \
-videotestsrc is-live=true num-buffers=10 pattern=0    ! "video/x-raw, width=640, height=480, format=NV12" ! mux_a. \
-tiovxmux name=mux_a ! "video/x-raw(memory:batched), width=640, height=480, format=NV12" ! queue ! mosaic.sink_0    \
-videotestsrc is-live=true num-buffers=10 pattern=ball ! "video/x-raw, width=640, height=480, format=NV12" ! mux_b. \
-videotestsrc is-live=true num-buffers=10 pattern=0    ! "video/x-raw, width=640, height=480, format=NV12" ! mux_b. \
-tiovxmux name=mux_b ! "video/x-raw(memory:batched), width=640, height=480, format=NV12" ! queue ! mosaic.sink_1    \
-tiovxmosaic name=mosaic                                                                                            \
-sink_0::startx=0   sink_0::starty=0                                                                                \
-sink_1::startx=640 sink_1::starty=480                                                                              \
-!                                                                                                                  \
-tiovxdemux name=demux                                                                                              \
-demux. ! queue ! multifilesink location=/tmp/image_a_%02d.nv12                                                     \
-demux. ! queue ! multifilesink location=/tmp/image_b_%02d.nv12
+gst-launch-1.0                                                                                                      \
+videotestsrc is-live=true num-buffers=10 pattern=ball  ! "video/x-raw, width=640, height=480, format=NV12" ! mux_a. \
+videotestsrc is-live=true num-buffers=10 pattern=smpte ! "video/x-raw, width=640, height=480, format=NV12" ! mux_a. \
+tiovxmux name=mux_a ! "video/x-raw(memory:batched), width=640, height=480, format=NV12" ! queue ! mosaic.sink_0     \
+videotestsrc is-live=true num-buffers=10 pattern=ball  ! "video/x-raw, width=640, height=480, format=NV12" ! mux_b. \
+videotestsrc is-live=true num-buffers=10 pattern=smpte ! "video/x-raw, width=640, height=480, format=NV12" ! mux_b. \
+tiovxmux name=mux_b ! "video/x-raw(memory:batched), width=640, height=480, format=NV12" ! queue ! mosaic.sink_1     \
+tiovxmosaic name=mosaic                                                                                             \
+sink_0::channels="<0>"   sink_0::startx="<0>"     sink_0::starty="<0>"                                              \
+sink_0::channels="<0,1>" sink_1::startx="<0,640>" sink_1::starty="<480,480>" !                                      \
+queue ! filesink location=mosaic_out_nv12_3_channels.yuv -e -v
 ```
