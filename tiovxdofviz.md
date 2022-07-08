@@ -64,7 +64,7 @@ Number of buffers to allocate in input pool
 The name of the object
 
 **String**
-**Default value** : "tiovxcolorconvert0"
+**Default value** : "tiovxdofviz0"
 
 ### out-pool-size
 Number of buffers to allocate in output pool
@@ -97,7 +97,7 @@ TIOVX target to use by this element
 **Enum**
 
 **Default value** : DSP-1 (0)
-Enum "GstTIOVXColorConvertTarget
+Enum "GstTIOVXDofVizTarget
 > (0): DSP-1 - DSP instance 1, assigned to C66_0 core
 
 > (1): DSP-2 - DSP instance 1, assigned to C66_1 core
