@@ -9,6 +9,4 @@ In order to avoid calling the app common init procedure several times, RidgeRun 
 
 ### Implementation
 The singleton will call the following TIOVX functions:
-* appCommonInit ()
-* tivxInit ()
-* tivxHostInit ()
+* appInit ()
