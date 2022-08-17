@@ -36,7 +36,7 @@ gst-launch-1.0                                                             \
 videotestsrc is-live=true num-buffers=10 ! mux.                            \
 videotestsrc is-live=true num-buffers=10 ! mux.                            \
 videotestsrc is-live=true num-buffers=10 ! mux.                            \
-tiovxmux name=mux ! "(memory:batched)video/x-raw, width=640, height=480" ! \
+tiovxmux name=mux ! "video/x-raw(memory:batched), width=640, height=480" ! \
 # Other TIOVX elements for further batched processing go here              \
 tiovxdemux name=demux                                                      \
 demux. ! queue ! fakesink                                                  \
