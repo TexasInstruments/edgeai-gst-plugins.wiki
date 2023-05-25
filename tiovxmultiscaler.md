@@ -227,4 +227,12 @@ demux_a. ! queue ! filesink location=/tmp/test1.raw                             
 multi. ! "video/x-raw(memory:batched), width=320, height=240" ! tiovxdemux name=demux_b                         \
 demux_b. ! queue ! filesink location=/tmp/test2.raw                                                             \
 demux_b. ! queue ! filesink location=/tmp/test3.raw
+
+### ROI
+```bash
+gst-launch-1.0                                                                                                      \ 
+videotestsrc is-live=true num-buffers=5 ! "video/x-raw,format=NV12,width=1280,height=720" !                         \
+tiovxmultiscaler name=multi src_0::roi-startx=100 src_0::roi-starty=100 src_0::roi-width=640 src_0::roi-width=480   \
+multi. ! "video/x-raw,format=NV12,width=320,height=240" ! queue ! fakesink silent=false -v -e
+```
 ```
