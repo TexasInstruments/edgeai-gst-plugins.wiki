@@ -233,6 +233,6 @@ demux_b. ! queue ! filesink location=/tmp/test3.raw
 ```bash
 gst-launch-1.0                                                                                                      \ 
 videotestsrc is-live=true num-buffers=5 ! "video/x-raw,format=NV12,width=1280,height=720" !                         \
-tiovxmultiscaler name=multi src_0::roi-startx=100 src_0::roi-starty=100 src_0::roi-width=640 src_0::roi-width=480   \
+tiovxmultiscaler name=multi src_0::roi-startx=100 src_0::roi-starty=100 src_0::roi-width=640 src_0::roi-height=480   \
 multi. ! "video/x-raw,format=NV12,width=320,height=240" ! queue ! fakesink silent=false -v -e
 ```
