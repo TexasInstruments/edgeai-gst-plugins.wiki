@@ -235,4 +235,3 @@ videotestsrc is-live=true num-buffers=5 ! "video/x-raw,format=NV12,width=1280,he
 tiovxmultiscaler name=multi src_0::roi-startx=100 src_0::roi-starty=100 src_0::roi-width=640 src_0::roi-width=480   \
 multi. ! "video/x-raw,format=NV12,width=320,height=240" ! queue ! fakesink silent=false -v -e
 ```
-```
