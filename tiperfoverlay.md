@@ -13,12 +13,16 @@ GObject
 ## Pad templates
 ### `sink`
 **Capabilities** – ANY
+
 **Availability** – always
+
 **Direction** – sink
 
 ### `src`
 **Capabilities** – ANY
+
 **Availability** – always
+
 **Direction** – sink
 
 ## Properties
