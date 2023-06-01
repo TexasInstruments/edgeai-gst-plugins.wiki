@@ -1,5 +1,5 @@
 # TIOVX DL PreProc
-`tiovxdlpreproc` is used to Preprocesses a video for conventional deep learning algorithms.
+`tiovxdlpreproc` is used to Preprocesses a video for conventional deep learning algorithms. This plugin uses OpenVX base classes.
 
 ## Hierarchy
 ```
