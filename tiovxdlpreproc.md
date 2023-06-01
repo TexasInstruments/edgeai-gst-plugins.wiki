@@ -129,6 +129,15 @@ Number of buffers to allocate in input pool
 
 **Default** : 0
 
+### model
+TIDL Model directory with params, model and artifacts
+
+**flags**: readable, writable
+
+**String**
+
+**Default** : NULL
+
 ### name
 The name of the object
 
@@ -216,23 +225,28 @@ Tensor format at the output
 
 > (1): bgr              - BGR plane format
 
+## Defining preprocessing properties
+
+Various pre-processing properties like channel-order, tensor-format, tensor-datatype, mean, and scale can be either defined explicitly
+or through a model directory containing params.yaml file.
+
 ## Pipeline examples
-### Input from file
-```bash
-INPUT=input.yuv
-OUTPUT=output.bgr
 
-gst-launch-1.0                                                                                                             \
-filesrc location=${INPUT} ! videoparse width=640 height=480 format=nv12 ! "video/x-raw,width=640,height=480,format=NV12" ! \
-tiovxdlpreproc data-type=uint8 channel-order=nchw tensor-format=bgr ! "application/x-tensor-tiovx" !                       \
-filesink location=${OUTPUT} -e
-```
-
-### Input from videotestsrc
+### Input with explicitly defined preprocessing properties
 ```bash
 gst-launch-1.0                                                                                                       \
 videotestsrc num-buffers=1 is-live=true ! "video/x-raw,format=NV12,width=1280,height=720,framerate=(fraction)30/1" ! \
 tiovxdlpreproc data-type=uint8 channel-order=nchw tensor-format=bgr ! "application/x-tensor-tiovx" !                 \
+filesink location=dl-pre-proc-output_1280x720_u8bit_nchw.bgr -e
+```
+
+### Input with model directory
+```bash
+MODEL_DIR=/opt/model_zoo/ONR-OD-8200-yolox-nano-lite-mmdet-coco-416x416
+
+gst-launch-1.0                                                                                                       \
+videotestsrc num-buffers=1 is-live=true ! "video/x-raw,format=NV12,width=416,height=612,framerate=(fraction)30/1" !  \
+tiovxdlpreproc model=$MODEL_DIR ! "application/x-tensor-tiovx" !                                                     \
 filesink location=dl-pre-proc-output_1280x720_u8bit_nchw.bgr -e
 ```
 
