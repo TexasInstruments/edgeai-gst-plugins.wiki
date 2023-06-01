@@ -127,21 +127,20 @@ Confidence Threashold for drawing bounding boxes for object detection and human 
 ### Input with explicitly defined preprocessing properties
 ```bash
 gst-launch-1.0                                                                                             \
-multifilesrc location=/opt/edgeai-test-data/videos/video_0000_h264.h264                                    \
-caps=video/x-h264,width=1280,height=720,framerate=30/1 !                                                   \
-h264parse ! v4l2h264dec ! tiovxmemalloc pool-size=8 !                                                      \
+multifilesrc location=/opt/edgeai-test-data/videos/video_0000_h264.h264 !                                  \
+h264parse ! avdec_h264 ! ticolorconvert !                                                                  \
 video/x-raw, format=NV12 !                                                                                 \
                                                                                                            \
-tiovxmultiscaler name=scale                                                                                \
+tee name=split                                                                                             \
                                                                                                            \
-scale. ! queue ! video/x-raw, width=416, height=416 !                                                      \
-                 tiovxdlpreproc data-type=3 channel-order=0 tensor-format=bgr  !                           \
+split. ! queue ! tiscaler ! video/x-raw, width=416, height=416 !                                           \
+                 tidlpreproc data-type=3 channel-order=0 tensor-format=bgr  !                              \
                  tidlinferer model=/opt/model_zoo/ONR-OD-8200-yolox-nano-lite-mmdet-coco-416x416 !         \
                  queue ! post.tensor                                                                       \
                                                                                                            \
-scale. ! queue ! post.sink                                                                                 \
+split. ! queue ! tiscaler ! video/x-raw,width=1280,height=720 ! post.sink                                  \
                                                                                                            \
 tidlpostproc name=post model=/opt/model_zoo/ONR-OD-8200-yolox-nano-lite-mmdet-coco-416x416 !               \
-kmssink sync=false driver-name=tidss force-modesetting=true
+kmssink sync=false driver-name=tidss
 ```
 
