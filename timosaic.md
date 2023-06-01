@@ -1,6 +1,5 @@
 # TI Mosaic
-`timosaic` is used to display multiple input frames in a mosaic pattern using ARM NEON optimized scaler kernels. 
- Modules API.
+`timosaic` is used to display multiple input frames in a mosaic pattern using ARM NEON optimized scaler kernels.
 
 ## Hierarchy
 ```
