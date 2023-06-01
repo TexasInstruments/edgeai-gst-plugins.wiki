@@ -31,7 +31,6 @@ GObject
                  format: { (string)RGB, (string)NV12, (string)I420 }
                  width: [ 1, 8192 ]
                  height: [ 1, 8192 ]
-
 ```
 **Availability** – always
 
