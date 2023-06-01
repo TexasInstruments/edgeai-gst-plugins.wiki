@@ -40,11 +40,6 @@ GObject
 **Object type** – GstPad
 
 ## Properties
-### in-pool-size
-Number of buffers to allocate in input pool
-
-**Unsigned Integer. Range: 2 - 16**
-**Default value** : 2
 
 ### name
 The name of the object
