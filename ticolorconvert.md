@@ -61,6 +61,14 @@ Handle Quality-of-Service events
 **Boolean**
 **Default value** : false
 
+## Available conversions
+RGB  &rarr; [NV12]
+I420 &rarr; [NV12]
+NV12 &rarr; [I420,RGB]
+NV21 &rarr; [I420,RGB]
+UYVY &rarr; [NV12]
+YUY2 &rarr; [NV12]
+
 ## Pipeline examples
 
 ### Single colorconvert
