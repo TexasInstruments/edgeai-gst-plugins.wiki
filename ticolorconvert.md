@@ -39,27 +39,9 @@ GObject
 **Object type** – GstPad
 
 ## Properties
+```
 
-### name
-The name of the object
-
-**String**
-**Default value** : "ticolorconvert0"
-
-### parent
-The parent of the object
-
-**Flags** : Read / Write
-
-**GstObject**
-**Default value** : N/A
-
-### qos
-Handle Quality-of-Service events
-**Flags** : Read / Write
-
-**Boolean**
-**Default value** : false
+```
 
 ## Available conversions
 RGB  &rarr; [NV12]
