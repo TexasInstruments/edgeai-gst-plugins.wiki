@@ -68,15 +68,20 @@ Element Properties:
 
 ## Pipeline examples
 
-### Single scaler without cropping
+### perfoverlay with NV12 input frame  (overlay on frame)
 ```bash
-gst-launch-1.0 videotestsrc ! video/x-raw,format=NV12,width=640,height=360 ! \
-tiscaler ! video/x-raw,width=1280,height=720 ! fakesink
+gst-launch-1.0 videotestsrc ! video/x-raw,format=NV12,width=1280,height=720 ! \
+queue ! tiperfoverlay ! kmssink driver-name=tidss sync=false
 ```
 
-### Single scaler with cropping
+### perfoverlay with result dump on terminal
 ```bash
-gst-launch-1.0 videotestsrc ! video/x-raw,format=NV12,width=640,height=360 ! \
-tiscaler roi-startx=100 roi-starty=50 roi-width=250 roi-height=300 ! \
-video/x-raw,width=1280,height=720 ! fakesink
+gst-launch-1.0 videotestsrc ! video/x-raw,format=RGB ! \
+queue ! tiperfoverlay dump=true ! fakesink
+```
+
+### perfoverlay with result dump on a csv file
+```bash
+gst-launch-1.0 videotestsrc ! video/x-raw,format=RGB ! \
+queue ! tiperfoverlay dump=true location=data.csv num-dumps=10 ! fakesink
 ```
