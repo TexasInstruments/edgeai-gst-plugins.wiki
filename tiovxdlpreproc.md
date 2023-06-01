@@ -199,11 +199,9 @@ TIOVX target to use by this element
 
 **Enum** "GstTIOVXDLPreProcTarget"
 
-**Default**: 0, "DSP-1"
+**Default**: 5, "MPU-0"
 
-> (0): DSP-1            - DSP instance 1, assigned to C66_0 core
-
-> (1): DSP-2            - DSP instance 2, assigned to C66_1 core
+> (5): MPU-0 - A72 instance 1, assigned to A72_0 core
 
 ### tensor-format
 Tensor format at the output
