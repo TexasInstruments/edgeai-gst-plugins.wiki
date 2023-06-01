@@ -101,10 +101,13 @@ Width of the cropped region of interest
 
 ### Single scaler without cropping
 ```bash
-gst-launch-1.0 videotestsrc ! video/x-raw,format=NV12,width=640,height=360 ! tiscaler ! video/x-raw,width=1280,height=720 ! fakesink
+gst-launch-1.0 videotestsrc ! video/x-raw,format=NV12,width=640,height=360 ! \
+tiscaler ! video/x-raw,width=1280,height=720 ! fakesink
 ```
 
 ### Single scaler with cropping
 ```bash
-gst-launch-1.0 videotestsrc ! video/x-raw,format=NV12,width=640,height=360 ! tiscaler roi-startx=100 roi-starty=50 roi-width=250 roi-height=300 ! video/x-raw,width=1280,height=720 ! fakesink
+gst-launch-1.0 videotestsrc ! video/x-raw,format=NV12,width=640,height=360 ! \
+tiscaler roi-startx=100 roi-starty=50 roi-width=250 roi-height=300 ! \
+video/x-raw,width=1280,height=720 ! fakesink
 ```
