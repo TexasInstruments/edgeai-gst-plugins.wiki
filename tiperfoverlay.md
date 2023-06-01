@@ -65,6 +65,12 @@ Element Properties:
                         flags: readable, writable, changeable only in NULL or READY state
                         Unsigned Integer. Range: 1 - 2147483647 Default: 1000 
 ```
+## Input format
+
+If the input format of the frame is NV12, tiperfoverlay will by default overlay performance
+stats on the frame. If the input frame is not NV12, it will not overlay any graphics, but
+performance will still be captured and can be dumped on terminal and/or csv file by setting
+appropriate properties.
 
 ## Pipeline examples
 
