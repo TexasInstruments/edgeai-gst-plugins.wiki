@@ -92,11 +92,22 @@ TIOVX target to use by this element
 
 **Enum**
 
-**Default value** : DSP-1 (0)
+**Default value** : MPU-0 (5)
 Enum "GstTIOVXDLColorConvertTarget
-> (0): DSP-1 - DSP instance 1, assigned to C66_0 core
+> (5): MPU-0 - A72 instance 1, assigned to A72_0 core
 
-> (1): DSP-2 - DSP instance 1, assigned to C66_1 core
+## Available conversions
+RGB  &rarr; [NV12]
+
+I420 &rarr; [NV12]
+
+NV12 &rarr; [I420,RGB]
+
+NV21 &rarr; [I420,RGB]
+
+UYVY &rarr; [NV12]
+
+YUY2 &rarr; [NV12]
 
 ## Pipeline examples
 
