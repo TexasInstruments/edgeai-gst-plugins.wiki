@@ -39,7 +39,6 @@ GObject
 **Object type** – GstPad
 
 ## Properties
-```
 ### name
 The name of the object
 
@@ -60,8 +59,6 @@ Handle Quality-of-Service events
 
 **Boolean**
 **Default value** : false
-
-```
 
 ## Available conversions
 RGB  &rarr; [NV12]
