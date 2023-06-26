@@ -207,7 +207,7 @@ OUTPUT_FILE="/tmp/output_image.yuv"
 
 GST_DEBUG=tiovxsimo:4,tiovxisp:4 gst-launch-1.0 filesrc location=$INPUT_FILE blocksize=$INPUT_FILE_BLOCK_SIZE ! \
 video/x-bayer,width=$WIDTH,height=$HEIGHT,format=$FORMAT,framerate=30/1 ! \
-tiovxisp dcc-isp-file=$DCC_ISP_FILE dcc-2a-file=$DCC_2A_FILE format-msb=$FORMAT_MSB ! video/x-raw,format=NV12 ! \
+tiovxisp dcc-isp-file=$DCC_ISP_FILE sink_0::dcc-2a-file=$DCC_2A_FILE format-msb=$FORMAT_MSB ! video/x-raw,format=NV12 ! \
 filesink location=$OUTPUT_FILE -e
 
 # Resultant image could be opened with Vooya:
