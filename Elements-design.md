@@ -11,6 +11,8 @@ Information about each base class and its element can be found here:
   * ### [tiovxdlpreproc](https://github.com/TexasInstruments/edgeai-gst-plugins/wiki/tiovxdlpreproc)
 ## [GstTIOVXSimo](https://github.com/TexasInstruments/edgeai-gst-plugins/wiki/GstTIOVXSimo)
   * ### [tiovxmultiscaler](https://github.com/TexasInstruments/edgeai-gst-plugins/wiki/tiovxmultiscaler)
+  * ### [tiovxisp](https://github.com/TexasInstruments/edgeai-gst-plugins/wiki/tiovxisp)
+  * ### [tiovxldc](https://github.com/TexasInstruments/edgeai-gst-plugins/wiki/tiovxldc)
 ## [GstTIOVXMiso](https://github.com/TexasInstruments/edgeai-gst-plugins/wiki/GstTIOVXMiso)
   * ### [tiovxmosaic](https://github.com/TexasInstruments/edgeai-gst-plugins/wiki/tiovxmosaic)
   * ### [tiovxdlcolorblend](https://github.com/TexasInstruments/edgeai-gst-plugins/wiki/tiovxdlcolorblend)
