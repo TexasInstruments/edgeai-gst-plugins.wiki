@@ -185,13 +185,27 @@ TIOVX target to use by this element
 
 **Enum**
 
-Enum "GstTIOVXColorConvertTarget
+Enum "GstTIOVXColorConvertTarget"
 > (0): VPAC_MSC1
 
 > (1): VPAC_MSC2
 
 **Default value** : VPAC_MSC1 (0)
 
+### enable-simul-processing
+Enable simultaneous processing of Y and UV planes (only for VPAC3 and VPAC3L)
+
+**Flags** : Read / Write / Controllable
+
+**Enum**
+
+Enum "GstTIOVXMultiScalerSimulProcessing"
+
+**Default value** : -1 (Disabled)
+
+> (0): Disabled
+
+> (1): Enabled
 ## Pipeline examples
 
 ### Single output
@@ -233,6 +247,26 @@ demux_b. ! queue ! filesink location=/tmp/test3.raw
 ```bash
 gst-launch-1.0                                                                                                      \ 
 videotestsrc is-live=true num-buffers=5 ! "video/x-raw,format=NV12,width=1280,height=720" !                         \
-tiovxmultiscaler name=multi src_0::roi-startx=100 src_0::roi-starty=100 src_0::roi-width=640 src_0::roi-height=480   \
+tiovxmultiscaler name=multi src_0::roi-startx=100 src_0::roi-starty=100 src_0::roi-width=640 src_0::roi-height=480  \
 multi. ! "video/x-raw,format=NV12,width=320,height=240" ! queue ! fakesink silent=false -v -e
+```
+
+### How to enable simultaneous processing
+
+#### With ROI
+```bash
+gst-launch-1.0                                                                              \ 
+videotestsrc is-live=true num-buffers=5 ! "video/x-raw,format=NV12,width=1280,height=720" ! \
+tiovxmultiscaler enable-simul-processing=1 name=multi                                       \
+src_0::roi-startx=100 src_0::roi-starty=100 src_0::roi-width=640 src_0::roi-height=480      \
+multi. ! "video/x-raw,format=NV12,width=640,height=360" ! queue ! fakesink silent=false -v -e
+```
+
+#### Without ROI
+
+```bash
+gst-launch-1.0                                                                                 \ 
+videotestsrc is-live=true num-buffers=5 ! "video/x-raw,format=NV12,width=1280,height=720" !    \
+tiovxmultiscaler  enable-simul-processing=1 name=multi                                         \
+multi. ! "video/x-raw,format=NV12,width=640,height=480" ! queue ! fakesink silent=false -v -e
 ```
